@@ -49,6 +49,7 @@
 <script src="assets/hokkaido_rail_data_v1.js?v=20261209-3"></script>
 <script src="assets/hokkaido_rail_timeline_v3.js?v=20261209-3"></script>
 <script src="assets/hokkaido_rail_fleet_v4.js?v=20261209-10"></script>
+<script src="assets/hokkaido_rail_story_v18.js?v=20261209-18"></script>
 <script src="assets/hokkaido_rail_arcade_v17.js?v=20261209-17"></script>
 <script>
 (function app(){
@@ -62,8 +63,8 @@ const sourceBase="https://naeboworks.com/haisen/";
 const NS="http://www.w3.org/2000/svg",W=1000,H=650;
 const storageKey="nijifla_hokkaido_rail_v1_";
 const routeColor=r=>r.color||colors[r.kind]||"#64748b";
-let arcade=null;
-let slot=1,store={progress:{},attempts:0,hints:0},route=null,filter="all",year=2026,search="",level="easy",showHint=false,zoom=7,center=[43.4,142.5],drag=null,ignoreClick=false,trainFrame=0,trainToken=0,record=null,started=Date.now();
+let arcade=null;const storyEngine=window.HOKKAIDO_RAIL_STORY_FACTORY(routes,window.HOKKAIDO_RAIL_FLEET.fleet);
+let slot=1,store={progress:{},attempts:0,hints:0,story:storyEngine.fresh()},route=null,filter="all",year=2026,search="",level="easy",showHint=false,zoom=7,center=[43.4,142.5],drag=null,ignoreClick=false,trainFrame=0,trainToken=0,record=null,started=Date.now();
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const svg=$("map"),tiles=$("tiles"),network=$("network"),markers=$("markers"),trainLayer=$("trainLayer");
 function el(tag,attrs={},text){const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(text!=null)n.textContent=text;return n}
@@ -74,7 +75,7 @@ function num(r){return Math.max(0,Math.min(r.checkpoints.length,Math.floor(Numbe
 function ratio(r){return num(r)/r.checkpoints.length}
 function total(){const complete=routes.filter(r=>num(r)===r.checkpoints.length).length;const done=routes.reduce((s,r)=>s+num(r),0);const all=routes.reduce((s,r)=>s+r.checkpoints.length,0);return {complete,done,all}}
 function load(){
- try{const s=JSON.parse(localStorage.getItem(storageKey+slot)||"null");store=s&&typeof s==="object"?{progress:s.progress&&typeof s.progress==="object"?s.progress:{},attempts:Math.max(0,Number(s.attempts)||0),hints:Math.max(0,Number(s.hints)||0)}:{progress:{},attempts:0,hints:0}}catch{store={progress:{},attempts:0,hints:0}}
+ try{const s=JSON.parse(localStorage.getItem(storageKey+slot)||"null");store=s&&typeof s==="object"?{progress:s.progress&&typeof s.progress==="object"?s.progress:{},attempts:Math.max(0,Number(s.attempts)||0),hints:Math.max(0,Number(s.hints)||0),story:storyEngine.normalize(s.story)}:{progress:{},attempts:0,hints:0,story:storyEngine.fresh()}}catch{store={progress:{},attempts:0,hints:0,story:storyEngine.fresh()}}
  for(const id of Object.keys(store.progress)){if(!byId.has(id))delete store.progress[id];else store.progress[id]=num(byId.get(id))}
 }
 function save(){try{localStorage.setItem(storageKey+slot,JSON.stringify(store));$("saveState").textContent="端末に自動保存済み"}catch{$("saveState").textContent="保存できません。画面を閉じる前に進捗を控えてください。"}}
@@ -85,7 +86,7 @@ function filterRoutes(){
  return routes.filter(r=>{
   const ok=filter==="all"||filter==="historic"&&r.kind!=="current"||filter==="dated"&&(r.kind==="closed"||r.kind==="milestone")||r.kind===filter;
   const y=filter==="dated"?Number((r.closed||r.opened||"9999").slice(0,4))<=year:true;
-  return ok&&y&&(!q||[r.name,r.region,status(r),...r.checkpoints.map(p=>p.name)].join(" ").toLowerCase().includes(q))
+  return storyEngine.canBuild(store.story,r.id)&&ok&&y&&(!q||[r.name,r.region,status(r),...r.checkpoints.map(p=>p.name)].join(" ").toLowerCase().includes(q))
  });
 }
 function drawCatalog(){
@@ -99,9 +100,12 @@ function drawCatalog(){
  }
  if(!list.length)out.append(make("p","empty","該当する区間はありません。"));
 }
+function storyPanel(){let out=$("storyCampaign");if(!out){out=make("section");out.id="storyCampaign";out.style.cssText="border:1px solid #698aa5;background:#172e45;color:#f2f7ff;padding:14px;border-radius:12px;margin:12px 0";document.querySelector("main").prepend(out)}const e=storyEngine,x=store.story,v=e.view(x,store.progress);out.replaceChildren();const head=make("h2","","📜 北海道鉄道ストーリー｜"+x.cleared.length+" / "+e.stages.length+"章クリア");head.style.color="#fff";out.append(head,make("p","","章ごとの建設目標と運行ミッションを攻略。車両を集めよう。自由再現は全車両・全区間を選択できます。"));const cards=make("div");cards.style.cssText="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px";for(const d of e.stages){const b=btn((x.cleared.includes(d.id)?"🏆 ":e.available(x,d.id)?d.icon+" ":"🔒 ")+d.title,()=>switchStory(d.id));b.disabled=!e.available(x,d.id);b.setAttribute("aria-pressed",String(x.active===d.id));b.style.cssText="padding:10px;border-radius:8px;background:"+(x.active===d.id?"#d8c06a":"#294a64")+";color:"+(x.active===d.id?"#172e45":"#fff");cards.append(b)}out.append(cards,btn(x.active?"自由再現へ戻る":"自由再現中",()=>switchStory(null)));const unlock=e.unlocks(x);out.append(make("p","","🚆 解放車両 "+unlock.length+" / "+fleetEngine.fleet.length+"種類（ストーリー内）"));if(!v)return;out.append(make("h3","",v.icon+" "+v.title+" ｜ "+v.year+"年の参考地図"),make("p","",v.desc),make("small","","現代の収録地点を使う建設ゲームです。章の年代・報酬はゲーム進行用であり、当時の駅配置・実際の車両運用を完全に再現するものではありません。"));for(const t of v.targets){const line=make("div");line.style.cssText="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:7px 0";const b=btn(t.name,()=>select(byId.get(t.id))),bar=make("progress");bar.max=t.count;bar.value=Math.min(t.count,t.built);bar.style.cssText="flex:1;min-width:80px;accent-color:#47cb99";line.append(b,bar,make("strong","",Math.min(t.count,t.built)+" / "+t.count));out.append(line)}out.append(make("p","",(v.operated?"✅":"⬜")+" 建設目標に達した対象区間で列車を終点まで1回運行"));const reward=make("p","","クリア報酬："+v.reward.slice(0,6).map(id=>fleetEngine.byId.get(id)?.name||id).join("、")+(v.reward.length>6?" ほか（計"+v.reward.length+"種類）":""));out.append(reward);const claim=btn(v.cleared?"クリア済み":"🏆 章クリア・車両解放",()=>{const r=e.claim(x,store.progress);if(!r)return;save();storyPanel();updateOperations();announce(r.name+" クリア！ 新たに"+r.unlocked.length+"種類の車両を解放しました。","ok")});claim.disabled=!v.complete||v.cleared;out.append(claim)}
+function switchStory(id){if(!storyEngine.select(store.story,id))return;stopTrain();save();filter="all";$("filter").value="all";$("yearWrap").hidden=true;search="";$("search").value="";$("opSearch").value="";const d=storyEngine.active(store.story);if(d){$("opYear").value=d.year;$("opMode").value="free";setHistoryYear(d.year);select(byId.get(d.targets.find(t=>num(byId.get(t.id))<t.count)?.id||d.targets[0].id))}else{drawCatalog();renderDetail();drawMap()}storyPanel()}
+function storyRunComplete(){if(route&&storyEngine.recordRun(store.story,store.progress,route.id)){save();storyPanel()}}
 function summary(){
  const t=total();$("completed").textContent=t.complete+" / "+routes.length;$("built").textContent=t.done.toLocaleString()+" / "+t.all.toLocaleString();$("overall").textContent=percent(t.done,t.all)+"%";$("overallBar").value=percent(t.done,t.all);
- $("summaryHint").textContent="全体の完成率は、このゲームに収録した建設地点を基準とします。";
+ $("summaryHint").textContent="全体の完成率は、このゲームに収録した建設地点を基準とします。";storyPanel();
 }
 function project(c,z=zoom){const scale=256*Math.pow(2,z);const lat=Math.max(-85,Math.min(85,c[0]))*Math.PI/180;return [(c[1]+180)/360*scale,(1-Math.log(Math.tan(lat)+1/Math.cos(lat))/Math.PI)/2*scale]}
 function unproject(x,y,z=zoom){const scale=256*Math.pow(2,z);return [Math.atan(Math.sinh(Math.PI*(1-2*y/scale)))*180/Math.PI,x/scale*360-180]}
@@ -215,10 +219,10 @@ function renderDetail(){
  if(level==="easy"||complete){for(const [i,p] of cp.entries()){const li=make("li",i<n?"built":"",p.name);stations.append(li)}}else stations.append(make("li","","チャレンジ中は順番を非表示にしています。"));
 }
 function select(r){
- stopTrain();route=r;showHint=false;renderDetail();drawCatalog();fitRoute(r);announce("駅・建設地点を正しい順番につなげよう。");$("routeName").focus({preventScroll:true});
+ if(!r||!storyEngine.canBuild(store.story,r.id))return;stopTrain();route=r;showHint=false;renderDetail();drawCatalog();fitRoute(r);announce("駅・建設地点を正しい順番につなげよう。");$("routeName").focus({preventScroll:true});
 }
 function choose(i){
- if(!route)return;const n=num(route),cp=route.checkpoints;if(n===cp.length)return;
+ if(!route||!storyEngine.canBuild(store.story,route.id))return;const n=num(route),cp=route.checkpoints;if(n===cp.length)return;
  if(i!==n){store.attempts++;save();announce("おしい！ 次の地点をもう一度考えてみよう。","retry");return}
  if(arcade&&!arcade.gate("build",route.name+"・"+cp[i].name))return;
  stopTrain();store.progress[route.id]=n+1;showHint=false;save();summary();drawCatalog();renderDetail();drawMap();arcade?.refresh();
@@ -232,7 +236,7 @@ function renderVehicle(v){const out=$("vehicleInfo");out.replaceChildren();if(!v
 function updateOperations(){
  if(!fleetEngine||!route){$("opRun").disabled=true;return}
  const opts=opOptions(),sel=$("opVehicle"),prev=sel.value;sel.replaceChildren();
- const candidates=fleetEngine.candidates(route,opts.mode,opts.year).filter(v=>fleetEngine.matches(v,$("opSearch").value));
+ const candidates=fleetEngine.candidates(route,opts.mode,opts.year).filter(v=>storyEngine.canUse(store.story,v.id)&&fleetEngine.matches(v,$("opSearch").value));
  for(const v of candidates){const o=make("option","",v.name);o.value=v.id;sel.append(o)}
  if(candidates.some(v=>v.id===prev))sel.value=prev;
  $("opYear").disabled=opts.mode==="free";renderOperationPlan();
@@ -251,9 +255,9 @@ function renderOperationPlan(){
 }
 function drawOperation(){if(!operation||!fleetEngine)return;const p=operation,s=fleetEngine.sample(p,opElapsed),xy=localPoint(s.coord);trainLayer.replaceChildren(fleetEngine.marker(p.vehicle,xy[0],xy[1]));$("opClock").textContent=fleetEngine.timeText(p.startMinute+opElapsed);$("opStatus").textContent=s.kind==="end"?"到着":s.kind==="stop"?"停車："+s.next:"走行中 → "+s.next;$("opProgress").value=s.progress*100}
 function stopOperation(){operation=null;opPaused=false;opLast=0;$("opPause").textContent="一時停止";$("opPause").disabled=true;$("opStop").disabled=true;$("opRun").disabled=!opPlan}
-function startOperation(){if(!opPlan)return;if(arcade&&!arcade.gate("run",route.name)){stopTrain();return}stopTrain();operation=opPlan;opElapsed=0;opLast=0;opPaused=false;$("opRun").disabled=true;$("opPause").disabled=false;$("opStop").disabled=false;$("trainBtn").textContent="■ 運行を止める";const token=trainToken;
- if(reduced){opElapsed=operation.totalMinutes;drawOperation();stopOperation();$("trainBtn").textContent="🚆 列車を走らせる";return}
- function tick(now){if(token!==trainToken||!operation)return;const delta=opLast?Math.min(100,now-opLast):0;opLast=now;if(!opPaused)opElapsed=Math.min(operation.totalMinutes,opElapsed+delta/1000*operation.totalMinutes/Math.max(12,Math.min(70,operation.totalMinutes/2))*Number($("opSpeed").value));drawOperation();if(opPaused)$("opStatus").textContent="一時停止中";if(opElapsed>=operation.totalMinutes){trainFrame=0;stopOperation();$("trainBtn").textContent="🚆 列車を走らせる";announce("列車が終点に到着しました。","ok");return}trainFrame=requestAnimationFrame(tick)}
+function startOperation(){if(!opPlan||!storyEngine.canBuild(store.story,route.id)||!storyEngine.canUse(store.story,opPlan.vehicle.id))return;if(arcade&&!arcade.gate("run",route.name)){stopTrain();return}stopTrain();operation=opPlan;opElapsed=0;opLast=0;opPaused=false;$("opRun").disabled=true;$("opPause").disabled=false;$("opStop").disabled=false;$("trainBtn").textContent="■ 運行を止める";const token=trainToken;
+ if(reduced){opElapsed=operation.totalMinutes;drawOperation();storyRunComplete();stopOperation();$("trainBtn").textContent="🚆 列車を走らせる";return}
+ function tick(now){if(token!==trainToken||!operation)return;const delta=opLast?Math.min(100,now-opLast):0;opLast=now;if(!opPaused)opElapsed=Math.min(operation.totalMinutes,opElapsed+delta/1000*operation.totalMinutes/Math.max(12,Math.min(70,operation.totalMinutes/2))*Number($("opSpeed").value));drawOperation();if(opPaused)$("opStatus").textContent="一時停止中";if(opElapsed>=operation.totalMinutes){trainFrame=0;storyRunComplete();stopOperation();$("trainBtn").textContent="🚆 列車を走らせる";announce("列車が終点に到着しました。","ok");return}trainFrame=requestAnimationFrame(tick)}
  trainFrame=requestAnimationFrame(tick)}
 function initOperations(){$("manualCab").onclick=()=>{const p=new URLSearchParams({route:route.id,vehicle:$("opVehicle").value,slot:String(slot),built:num(route)>=2?"1":"0"});location.href="hokkaido_rail_cab.html?"+p.toString()};if(!fleetEngine){$("opSummary").textContent="車両データが読み込めませんでした。";$("opRun").disabled=true;return}
  for(const v of fleetEngine.fleet){const d=make("div");d.style.cssText="padding:9px;border-bottom:1px solid #d8e3ec;border-left:5px solid "+v.color;d.append(make("strong","",v.name+" ｜ "+v.kind),fleetEngine.preview(v),make("p","small",v.period+"。"+v.desc));for(const [i,url] of v.sources.entries()){const l=make("a","","資料"+(i+1)+" ");l.href=url;l.target="_blank";l.rel="noopener";d.append(l)}$("fleetCatalog").append(d)}
@@ -275,8 +279,8 @@ function runTrain(){
  trainFrame=requestAnimationFrame(tick)
 }
 $("trainBtn").onclick=()=>{if(trainFrame){stopTrain();return}if(opPlan)startOperation();else announce("選択した車両・年代では運行できません。設定を変更してください。","retry")};
-$("hintBtn").onclick=()=>{if(!route||num(route)>=route.checkpoints.length)return;if(!showHint){store.hints++;save()}showHint=true;renderDetail();drawMap();announce("次の地点を金色の丸で表示したよ。","ok")};
-$("undoBtn").onclick=()=>{if(!route||!num(route))return;stopTrain();store.progress[route.id]=num(route)-1;showHint=false;save();summary();renderDetail();drawCatalog();drawMap();announce("ひとつ前の建設に戻しました。")};
+$("hintBtn").onclick=()=>{if(!route||num(route)>=route.checkpoints.length)return;if(!showHint){store.hints++;save();arcade?.refresh()}showHint=true;renderDetail();drawMap();announce("次の地点を金色の丸で表示したよ。","ok")};
+$("undoBtn").onclick=()=>{if(!route||!num(route))return;stopTrain();store.progress[route.id]=num(route)-1;showHint=false;save();summary();renderDetail();drawCatalog();drawMap();arcade?.refresh();announce("ひとつ前の建設に戻しました。")};
 $("fit").onclick=()=>route&&fitRoute(route);$("overviewMap").onclick=()=>{center=[43.4,142.5];zoom=7;drawMap();updateZoom()};
 $("zoomPlus").onclick=()=>zoomBy(1);$("zoomMinus").onclick=()=>zoomBy(-1);$("focusPoint").onclick=pointFocus;
 $("panN").onclick=()=>pan(0,-H/4);$("panS").onclick=()=>pan(0,H/4);$("panW").onclick=()=>pan(-W/4,0);$("panE").onclick=()=>pan(W/4,0);
@@ -284,8 +288,8 @@ $("filter").onchange=()=>{filter=$("filter").value;$("yearWrap").hidden=filter!=
 $("year").oninput=()=>{year=Number($("year").value);$("yearValue").textContent=year+"年まで";drawCatalog()};
 $("search").oninput=()=>{search=$("search").value;drawCatalog()};$("clearSearch").onclick=()=>{$("search").value="";search="";drawCatalog()};
 $("level").onchange=()=>{level=$("level").value;showHint=false;renderDetail();drawMap();announce(level==="easy"?"次の駅名を見ながら建設しよう。":"次の駅名を自分で考えてみよう。")};
-$("slot").onchange=()=>{stopTrain();slot=Number($("slot").value);load();arcade?.refresh();record=null;$("reportBtn").disabled=true;showHint=false;summary();drawCatalog();renderDetail();drawMap();$("saveState").textContent="セーブ "+slot+" を読み込みました";announce("セーブデータを切り替えました。")};
-$("resetSlot").onclick=()=>{if(!confirm("セーブ "+slot+" の建設記録を削除しますか？ この操作は戻せません。"))return;stopTrain();store={progress:{},attempts:0,hints:0};arcade?.reset();record=null;$("reportBtn").disabled=true;showHint=false;save();summary();drawCatalog();renderDetail();drawMap();announce("セーブを初期化しました。")};
+$("slot").onchange=()=>{stopTrain();slot=Number($("slot").value);load();const d=storyEngine.active(store.story);if(d){$("opYear").value=d.year;historyYear=d.year;historyOn=true;select(byId.get(d.targets[0].id));refreshHistory()}else if(!route)select(routes[0]);arcade?.refresh();record=null;$("reportBtn").disabled=true;showHint=false;summary();drawCatalog();renderDetail();drawMap();$("saveState").textContent="セーブ "+slot+" を読み込みました";announce("セーブデータを切り替えました。")};
+$("resetSlot").onclick=()=>{if(!confirm("セーブ "+slot+" の建設記録を削除しますか？ この操作は戻せません。"))return;stopTrain();store={progress:{},attempts:0,hints:0,story:storyEngine.fresh()};arcade?.reset();record=null;$("reportBtn").disabled=true;showHint=false;save();summary();drawCatalog();renderDetail();drawMap();announce("セーブを初期化しました。")};
 $("saveRecord").onclick=()=>{const t=total();if(!window.NIJI_RESULT){announce("記録機能を読み込めませんでした。","retry");return}if(record){announce("この活動の記録は保存済みです。","ok");return}
  const detail="収録 "+routes.length+" 区間のうち完成 "+t.complete+" 区間、建設地点 "+t.done+"/"+t.all+"、選び直し "+store.attempts+" 回、ヒント "+store.hints+" 回。セーブ "+slot+"。累積進捗の参考記録。";
  try{record=NIJI_RESULT.save({title:"北海道鉄道開拓史",category:"社会",score:t.complete+"/"+routes.length,detail,success:undefined,type:"game",source:"hokkaido_rail.html",extra:{dataVersion:data.version,slot,completed:t.complete,total:routes.length,checkpoints:t.done,checkpointTotal:t.all,hints:store.hints,retryCount:store.attempts,sessionSeconds:Math.round((Date.now()-started)/1000)}});$("reportBtn").disabled=!record;announce("活動記録を保存しました。A4評価を開けます。","ok")}catch{announce("活動記録の保存に失敗しました。","retry")}};
@@ -300,7 +304,7 @@ $("historyYear").onchange=e=>setHistoryYear(e.target.value);
 $("historyPrev").onclick=()=>setHistoryYear(historyYear-10);
 $("historyNext").onclick=()=>setHistoryYear(historyYear+10);
 for(const y of [1880,1920,1950,1970,1987,2000,2026])$("historyPresets").append(btn(y+"年",()=>setHistoryYear(y),"secondary"));
-initOperations();load();summary();select(routes[0]);refreshHistory();
+initOperations();load();summary();const initialStory=storyEngine.active(store.story);if(initialStory){$("opYear").value=initialStory.year;historyYear=initialStory.year;historyOn=true}select(initialStory?byId.get(initialStory.targets[0].id):routes[0]);refreshHistory();
 arcade=window.HOKKAIDO_ARCADE?.mount("history",{slot:()=>slot,values:()=>{const t=total();return {points:t.done,complete:t.complete,hints:store.hints}}});
 })();
 </script>
