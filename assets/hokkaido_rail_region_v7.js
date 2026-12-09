@@ -24,7 +24,7 @@ const ok=(message,other={})=>({ok:true,message,...other}),fail=message=>({ok:fal
 const emptyStock=()=>Object.fromEntries(Object.keys(goods).map(k=>[k,0]));
 const emptyBuildings=()=>Object.fromEntries(Object.keys(buildings).map(k=>[k,0]));
 function district(){return {population:0,buildings:emptyBuildings(),crop:"potato",stock:emptyStock()}}
-function fresh(){return {version:1,name:"にじフラ地域開発",cash:10000,month:1,next:1,stations:[],routes:[],districts:{},log:[],supportUsed:false,totals:{passengers:0,freight:0,exports:0,production:0}}}
+function fresh(){return {version:1,name:"にじフラ地域開発",cash:10000,month:1,next:1,stations:[],routes:[],districts:{},log:[],supportUsed:false,trust:100,incidentPeriods:0,totals:{passengers:0,freight:0,exports:0,production:0}}}
 function normalizeNetwork(raw){
  const stations=[],routes=[],ids=new Set(),rids=new Set();let next=1;
  for(const st of Array.isArray(raw?.stations)?raw.stations.slice(0,caps.stations):[]){if(!st||typeof st.id!=="string"||!/^s[1-9][0-9]{0,8}$/.test(st.id)||ids.has(st.id)||!validCoord(st.coord)||!text(st.name))continue;ids.add(st.id);next=Math.max(next,Number(st.id.slice(1))+1);stations.push({id:st.id,name:text(st.name),coord:st.coord.map(x=>Math.round(x*1e6)/1e6)})}
@@ -33,7 +33,7 @@ function normalizeNetwork(raw){
 }
 function normalize(raw){
  if(!raw||typeof raw!=="object")return fresh();const s=fresh(),n=normalizeNetwork(raw);Object.assign(s,n);
- s.name=text(raw.name)||s.name;s.cash=num(raw.cash,-1e12,1e12,10000);s.month=num(raw.month,1,caps.month,1);s.next=Math.max(n.next,num(raw.next,1,1e9,1));s.supportUsed=raw.supportUsed===true;
+ s.name=text(raw.name)||s.name;s.cash=num(raw.cash,-1e12,1e12,10000);s.month=num(raw.month,1,caps.month,1);s.next=Math.max(n.next,num(raw.next,1,1e9,1));s.supportUsed=raw.supportUsed===true;s.trust=num(raw.trust,35,100,100);s.incidentPeriods=num(raw.incidentPeriods,0,99,0);
  for(const st of s.stations){const old=raw.districts?.[st.id];if(!old||typeof old!=="object")continue;const d=district();let remain=caps.slots;for(const k of Object.keys(buildings)){d.buildings[k]=num(old.buildings?.[k],0,remain,0);remain-=d.buildings[k]}d.population=num(old.population,0,d.buildings.housing*120,0);d.crop=Object.hasOwn(crops,old.crop)?old.crop:"potato";for(const k of Object.keys(goods))d.stock[k]=num(old.stock?.[k],0,1e9,0);s.districts[st.id]=d}
  for(const k of Object.keys(s.totals))s.totals[k]=num(raw.totals?.[k],0,1e12,0);
  s.log=(Array.isArray(raw.log)?raw.log:[]).filter(x=>x&&Number.isFinite(x.month)&&Number.isFinite(x.balance)&&Number.isFinite(x.revenue)&&Number.isFinite(x.cost)&&Number.isFinite(x.population)&&Number.isFinite(x.passengers)&&Number.isFinite(x.freight)&&Number.isFinite(x.exports)).slice(0,24).map(x=>({month:num(x.month,1,caps.month),balance:num(x.balance,-1e12,1e12),revenue:num(x.revenue,0,1e12),cost:num(x.cost,0,1e12),population:num(x.population,0,1e9),passengers:num(x.passengers,0,1e9),freight:num(x.freight,0,1e9),exports:num(x.exports,0,1e9)}));
@@ -64,13 +64,13 @@ function monthQuote(s){
   const jobs=Object.entries(buildings).reduce((sum,[k,v])=>sum+b[k]*v.jobs,0);
   const attraction=Math.min(1,.28+(rail?.22:0)+Math.min(.18,b.school*.07+b.hospital*.08+b.park*.035)+Math.min(.17,jobs/Math.max(80,capacity)*.25)+Math.min(.15,b.bus*.06+b.hotel*.035+b.airport*.025+b.port*.025));
   const target=Math.min(capacity,Math.floor(capacity*attraction));const change=target-d.population,pop=Math.min(capacity,Math.max(0,d.population+(change>0?Math.min(change,Math.max(1,Math.ceil(change*.32))):change<0?Math.max(change,-Math.max(1,Math.ceil(-change*.2))):0)));
-  const visitors=b.hotel*35+b.airport*30+b.port*20,rawDemand=Math.floor(pop*.9+jobs*.7+visitors),railCap=rail?lineCount*110+b.bus*55:0,railP=Math.min(rawDemand,railCap),outside=Math.min(Math.max(0,rawDemand-railP),b.bus*35+b.airport*70+b.port*45),p=railP+outside;
+  const visitors=Math.floor((b.hotel*35+b.airport*30+b.port*20)*((s.trust??100)/100)),rawDemand=Math.floor((pop*.9+jobs*.7+visitors)*((s.trust??100)/100)*(s.incidentPeriods>0?.85:1)),railCap=rail?lineCount*110+b.bus*55:0,railP=Math.min(rawDemand,railCap),outside=Math.min(Math.max(0,rawDemand-railP),b.bus*35+b.airport*70+b.port*45),p=railP+outside;
   const stock={...d.stock},made=emptyStock();made[d.crop]=b.farm*70;made.products=b.factory*55;for(const k of Object.keys(goods))stock[k]+=made[k];const produced=Object.values(made).reduce((a,b)=>a+b,0);
   const foodDemand=Math.ceil(pop*.24)+b.shop*18+b.hotel*12,need={food:foodDemand,products:Math.ceil(pop*.1)+b.shop*12+b.hospital*6};const local=emptyStock();
   for(const k of Object.keys(crops)){const take=Math.min(stock[k],need.food);stock[k]-=take;need.food-=take;local[k]=take}
   const take=Math.min(stock.products,need.products);stock.products-=take;need.products-=take;local.products=take;
   const maintenance=Object.entries(buildings).reduce((sum,[k,v])=>sum+b[k]*v.maintenance,0),baseRevenue=Math.floor(pop*.5+Math.min(jobs,Math.ceil(pop*.6))*1.1+p*.22+visitors*.3);
-  const row={id:st.id,name:st.name,population:pop,delta:pop-d.population,capacity,jobs,visitors,railPassengers:railP,externalPassengers:outside,passengers:p,produced,stock,need,local,railIn:emptyStock(),railOut:emptyStock(),externalOut:emptyStock(),terminalCapacity:rail?b.freight*100:0,externalCapacity:b.port*90+b.airport*55,revenue:baseRevenue,cost:maintenance,component:graph.component.get(st.id),lineCount};
+  const row={id:st.id,name:st.name,population:pop,delta:pop-d.population,capacity,jobs,visitors,railPassengers:railP,externalPassengers:outside,passengers:p,produced,stock,need,local,railIn:emptyStock(),railOut:emptyStock(),externalOut:emptyStock(),terminalCapacity:rail?Math.floor(b.freight*100*(s.incidentPeriods>0?.85:1)):0,externalCapacity:b.port*90+b.airport*55,revenue:baseRevenue,cost:maintenance,component:graph.component.get(st.id),lineCount};
   rows.push(row);byId.set(st.id,row);population+=pop;passengers+=p;railPassengers+=railP;externalPassengers+=outside;production+=produced;localUse+=Object.values(local).reduce((a,b)=>a+b,0)
  }
  // Within each rail-connected component, transfer goods from surplus districts to unmet demand.
@@ -82,7 +82,7 @@ function monthQuote(s){
  for(const r of rows){for(const k of Object.keys(goods)){const q=Math.min(r.stock[k],r.externalCapacity);r.stock[k]-=q;r.externalCapacity-=q;r.externalOut[k]=q;r.revenue+=q*prices[k];exports+=q}revenue+=r.revenue;cost+=r.cost}
  return {month:s.month,rows,population,passengers,railPassengers,externalPassengers,freight,exports,production,localUse,revenue,cost,profit:revenue-cost};
 }
-function advance(s){if(s.month>=caps.month)return fail("ゲーム内の月数上限です。");const q=monthQuote(s);for(const r of q.rows){const d=get(s,r.id);d.population=r.population;d.stock={...r.stock};s.districts[r.id]=d}s.cash+=q.profit;s.log.unshift({month:s.month,balance:s.cash,revenue:q.revenue,cost:q.cost,population:q.population,passengers:q.passengers,freight:q.freight,exports:q.exports});s.log=s.log.slice(0,24);s.month++;for(const k of ["passengers","freight","exports","production"])s.totals[k]+=q[k];return ok(q.month+"か月目の発展・輸送を確定しました。",{quote:q})}
+function advance(s){if(s.month>=caps.month)return fail("ゲーム内の月数上限です。");const q=monthQuote(s);for(const r of q.rows){const d=get(s,r.id);d.population=r.population;d.stock={...r.stock};s.districts[r.id]=d}s.cash+=q.profit;s.log.unshift({month:s.month,balance:s.cash,revenue:q.revenue,cost:q.cost,population:q.population,passengers:q.passengers,freight:q.freight,exports:q.exports});s.log=s.log.slice(0,24);s.month++;s.incidentPeriods=Math.max(0,(s.incidentPeriods||0)-1);for(const k of ["passengers","freight","exports","production"])s.totals[k]+=q[k];return ok(q.month+"か月目の発展・輸送を確定しました。",{quote:q})}
 function support(s){if(s.supportUsed||s.cash>=500)return fail("資金500G未満のとき一度だけ利用できます。");s.cash=2500;s.supportUsed=true;return ok("再建支援で2,500Gに回復しました。")}
 function summary(s){let pop=0,count=0,facilities=0;for(const d of Object.values(s.districts)){pop+=d.population;const n=built(d);if(n)count++;facilities+=n}return {population:pop,districts:count,facilities,stations:s.stations.length,routes:s.routes.length}}
 function exchange(s){const districts=s.stations.filter(st=>s.districts[st.id]?.buildings.farm>0).map(st=>({stationId:st.id,name:st.name,crop:s.districts[st.id].crop,available:s.districts[st.id].stock[s.districts[st.id].crop],unit:"game-unit"}));return {schema:"nijifla-farm-logistics-v1",mode:"read-only-export",gameMonth:s.month,districts}}
