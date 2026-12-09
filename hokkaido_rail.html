@@ -13,14 +13,14 @@
 </style>
 </head>
 <body>
-<header class="top"><div class="nav"><a href="index.html">← TOP</a><span class="brand">にじフラ ワールド　｜　北海道鉄道開拓史</span><a class="niji-record-link" href="records.html">記録</a><span class="pill">2026 / 第1版</span></div></header>
+<header class="top"><div class="nav"><a href="index.html">← TOP</a><span class="brand">にじフラ ワールド　｜　北海道鉄道開拓史</span><a class="niji-record-link" href="records.html">記録</a><span class="pill">2026 / 第3版</span></div></header>
 <main class="wrap">
 <section class="hero"><div><div class="eyebrow">HOKKAIDO RAILWAY BUILDER</div><h1>北海道鉄道開拓史</h1><p>駅から駅へ。北海道の現役鉄道と昔の鉄道を、地図の上でつくろう。</p></div><div class="stats"><div class="stat"><small>完成した区間</small><strong id="completed">0</strong></div><div class="stat"><small>建設した地点</small><strong id="built">0</strong></div><div class="stat"><small>全体完成率</small><strong id="overall">0%</strong></div></div></section>
 <div class="overall"><progress id="overallBar" max="100" value="0" aria-label="収録範囲の全体完成率"></progress><span id="summaryHint"></span></div>
 <div id="fatal" class="fatal" hidden>鉄道データの読み込みに失敗しました。再読み込みするか、TOPへ戻ってください。</div>
 <div id="workspace">
 <div class="toolbar"><label>セーブ <select id="slot"><option value="1">セーブ 1</option><option value="2">セーブ 2</option><option value="3">セーブ 3</option></select></label><label>難易度 <select id="level"><option value="easy">ガイドあり</option><option value="challenge">チャレンジ</option></select></label><button type="button" id="resetSlot">セーブ初期化</button><span class="save-state" id="saveState">端末内に保存</span></div>
-<div class="layout">
+<section class="panel" style="padding:14px;margin-bottom:14px"><h2 class="heading">年代別鉄道マップ</h2><p style="font-size:13px;margin:4px 0">選択した年の年末（2026年は12月9日）に存在したことを確認できる区間を参考表示します。現在の駅位置や旧線資料を使用しているため、当時の全営業網ではありません。</p><div class="actions"><button id="historyToggle" aria-pressed="false">歴史地図を表示</button><button id="historyPrev">−10年</button><button id="historyNext">＋10年</button><label>年 <input id="historyYear" type="number" min="1880" max="2026" value="2026" style="width:90px"></label><span id="historyCount"></span></div><input id="historySlider" aria-label="歴史地図の年" type="range" min="1880" max="2026" value="2026" style="width:100%;accent-color:#008b62"><div class="actions" id="historyPresets"></div><details><summary>鉄道史の出来事・出典</summary><div id="historyEvents"></div></details></section><div class="layout">
 <aside class="panel catalog">
 <h2 class="heading">路線図鑑・建設リスト</h2>
 <div class="controls"><label><select id="filter" aria-label="路線の種類"><option value="all">すべての建設区間</option><option value="current">2026年 現役</option><option value="historic">歴史・廃線・未成線</option><option value="closed">廃止日確認済み</option><option value="dated">年代別（廃止・記念日）</option><option value="reference">旧線・関連（年月未確認）</option><option value="unbuilt">未成線</option><option value="milestone">鉄道史の記念区間</option></select></label><div id="yearWrap" class="year-wrap" hidden><label for="year" id="yearValue">2026年まで</label><input id="year" type="range" min="1880" max="2026" value="2026"><span>確認済みの廃止日・記念日で絞り込み（当時の営業網ではありません）</span></div><div class="search"><input id="search" type="search" placeholder="路線・駅を検索" aria-label="路線・駅を検索"><button type="button" id="clearSearch">消去</button></div></div>
@@ -28,7 +28,7 @@
 </aside>
 <div class="game-area">
 <section class="panel map-panel"><div class="map-head"><h2 class="heading">北海道 建設マップ</h2><div class="map-tools"><button id="overviewMap" type="button">全道</button><button id="fit" type="button">選択路線</button><button id="zoomMinus" type="button" class="zoom" aria-label="縮小">−</button><button id="zoomPlus" type="button" class="zoom" aria-label="拡大">＋</button></div></div>
-<div class="map-shell"><svg id="map" viewBox="0 0 1000 650" aria-label="北海道地図。駅を選んで線路を建設できます。"><rect width="1000" height="650" fill="#dceef6"/><g id="tiles"></g><g id="network"></g><g id="markers"></g><g id="trainLayer" pointer-events="none"></g></svg><div class="map-legend"><span class="key" style="background:#008b62"></span>現役 建設済<br><span class="key" style="background:#d97706"></span>廃止 建設済<br><span class="key" style="background:#64748b"></span>旧線・関連<br><span class="key" style="background:#8b5cf6"></span>未成線</div></div>
+<div class="map-shell"><svg id="map" viewBox="0 0 1000 650" aria-label="北海道地図。駅を選んで線路を建設できます。"><rect width="1000" height="650" fill="#dceef6"/><g id="tiles"></g><g id="historyLayer"></g><g id="network"></g><g id="markers"></g><g id="trainLayer" pointer-events="none"></g></svg><div class="map-legend"><span class="key" style="background:#008b62"></span>現役 建設済<br><span class="key" style="background:#d97706"></span>廃止 建設済<br><span class="key" style="background:#64748b"></span>旧線・関連<br><span class="key" style="background:#8b5cf6"></span>未成線</div></div>
 <div class="map-info"><span id="zoomText">地図レベル 7</span><div class="pan"><button id="panW" aria-label="西へ移動">←</button><button id="panN" aria-label="北へ移動">↑</button><button id="panS" aria-label="南へ移動">↓</button><button id="panE" aria-label="東へ移動">→</button></div><a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル（淡色地図）</a></div>
 </section>
 <section class="panel build-panel"><div class="build-top"><div><span id="routeType" class="route-type"></span><h2 id="routeName" class="route-name" tabindex="-1">路線を選択</h2></div><div id="routeCount"></div></div>
@@ -39,14 +39,15 @@
 <p class="mobile-note">地図の点をタップするか、上の駅名ボタンを押して建設できます。</p>
 <details class="detail"><summary>路線・駅図鑑／資料</summary><p id="date"></p><p id="routeNote"></p><p><a id="routeSource" target="_blank" rel="noopener">路線情報の参照資料</a></p><ol class="stations" id="stations"></ol></details></section>
 <section class="panel record"><h2 class="heading">職員用・活動記録</h2><p>建設の累積進捗を既存の記録に保存し、A4評価へ進めます。ゲーム上の点数は診断や能力判定ではありません。</p><div class="actions"><button id="saveRecord" class="secondary">活動記録を保存</button><button id="reportBtn" disabled> A4評価へ</button></div></section>
-<section class="panel notes"><h2>収録範囲と出典</h2><p id="coverageCounts"></p><p id="coverage"></p><p>位置・線形：<a href="https://naeboworks.com/haisen/" target="_blank" rel="noopener">北海道廃線路線図</a> © 2007-2026 苗穂工房（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）。ゲーム用に座標抽出・間引き・区間化・地点選択・分類を実施。旧線形や地点の位置は資料の精度に依存します。</p><p>路線・開廃情報：<a href="https://www.jrhokkaido.co.jp/corporate/company/com_02.html" target="_blank" rel="noopener">JR北海道 営業エリア（2026年4月1日）</a>、<a href="https://www.jrhokkaido.co.jp/corporate/region/current.html" target="_blank" rel="noopener">線区別のご利用状況</a>、<a href="https://wwwtb.mlit.go.jp/hokkaido/content/000340251.pdf" target="_blank" rel="noopener">北海道運輸局 運輸概況</a>、<a href="https://www.city.otaru.lg.jp/docs/2020111400153/" target="_blank" rel="noopener">小樽市 鉄道発祥の地</a>。2026年12月9日確認。</p><p>未収録：現役海峡線の全区間、札幌・函館の市電、札幌市営地下鉄、KML取得範囲外の軌道、正確な年代別営業網・全駅の開廃日。収録区間の完成率であり、北海道全鉄道の網羅率ではありません。</p></section>
+<section class="panel notes"><h2>収録範囲と出典</h2><p id="coverageCounts"></p><p id="coverage"></p><p>位置・線形：<a href="https://naeboworks.com/haisen/" target="_blank" rel="noopener">北海道廃線路線図</a> © 2007-2026 苗穂工房（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）。ゲーム用に座標抽出・間引き・区間化・地点選択・分類を実施。旧線形や地点の位置は資料の精度に依存します。</p><p>路線・開廃情報：<a href="https://www.jrhokkaido.co.jp/corporate/company/com_02.html" target="_blank" rel="noopener">JR北海道 営業エリア（2026年4月1日）</a>、<a href="https://www.jrhokkaido.co.jp/corporate/region/current.html" target="_blank" rel="noopener">線区別のご利用状況</a>、<a href="https://wwwtb.mlit.go.jp/hokkaido/content/000340251.pdf" target="_blank" rel="noopener">北海道運輸局 運輸概況</a>、<a href="https://www.city.otaru.lg.jp/docs/2020111400153/" target="_blank" rel="noopener">小樽市 鉄道発祥の地</a>。2026年12月9日確認。</p><p>都市鉄道の駅座標：<a href="https://github.com/ny-a/ekidata/blob/main/csvs/station.csv" target="_blank" rel="noopener">駅データ.jp由来CSV</a>。年代別資料は鉄道史の出来事欄を参照。</p><p>未収録：現役海峡線の全区間、歴代の市電廃線、KML取得範囲外の軌道、正確な年代別営業網・全駅の開廃日。札幌地下鉄・札幌市電・函館市電の現役区間は追加済み。収録区間の完成率であり、北海道全鉄道の網羅率ではありません。</p></section>
 </div>
 </div>
 </div>
 </main>
 <footer>にじいろクラス フラット札幌　｜　北海道鉄道開拓史</footer>
 <script src="assets/result_store.js"></script>
-<script src="assets/hokkaido_rail_data_v1.js?v=20261209"></script>
+<script src="assets/hokkaido_rail_data_v1.js?v=20261209-3"></script>
+<script src="assets/hokkaido_rail_timeline_v3.js?v=20261209-3"></script>
 <script>
 (function app(){
 "use strict";
@@ -54,10 +55,11 @@ const data=window.HOKKAIDO_RAIL_DATA;
 const $=id=>document.getElementById(id);
 if(!data?.routes?.length){$("fatal").hidden=false;$("workspace").hidden=true;return}
 const routes=data.routes, byId=new Map(routes.map(r=>[r.id,r])), kinds={current:"現役",closed:"廃止日確認済",reference:"旧線・関連（未確認）",unbuilt:"未成線",milestone:"歴史記念"};
-const colors={current:"#008b62",closed:"#d97706",reference:"#64748b",unbuilt:"#8b5cf6",milestone:"#c2410c"};
+const timeline=window.HOKKAIDO_RAIL_TIMELINE||{segments:[],events:[]};let historyOn=false,historyYear=2026;const colors={current:"#008b62",closed:"#d97706",reference:"#64748b",unbuilt:"#8b5cf6",milestone:"#c2410c"};
 const sourceBase="https://naeboworks.com/haisen/";
 const NS="http://www.w3.org/2000/svg",W=1000,H=650;
 const storageKey="nijifla_hokkaido_rail_v1_";
+const routeColor=r=>r.color||colors[r.kind]||"#64748b";
 let slot=1,store={progress:{},attempts:0,hints:0},route=null,filter="all",year=2026,search="",level="easy",showHint=false,zoom=7,center=[43.4,142.5],drag=null,ignoreClick=false,trainFrame=0,trainToken=0,record=null,started=Date.now();
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const svg=$("map"),tiles=$("tiles"),network=$("network"),markers=$("markers"),trainLayer=$("trainLayer");
@@ -114,21 +116,46 @@ function tileMap(){
  [...tiles.children].forEach(n=>{if(!needed.has(n.dataset.tile))n.remove()})
 }
 function pathLine(p,attrs){if(p.length<2)return;network.append(el("polyline",{points:poly(p),fill:"none","stroke-linecap":"round","stroke-linejoin":"round",...attrs}))}
+function historicalSegments(){
+ const date=historyYear===2026?"2026-12-09":historyYear+"-12-31";
+ const boundary=(v,end)=>v.length===4?v+(end?"-12-31":"-01-01"):v;
+ return timeline.segments.filter(t=>boundary(t.from,false)<=date&&(!t.to||date<boundary(t.to,true)));
+}
+function drawHistoryMap(){
+ const layer=$("historyLayer");layer.replaceChildren();
+ if(!historyOn)return;
+ for(const t of historicalSegments()){
+  const r=byId.get(t.id);if(!r)continue;
+  const p=r.path.slice(t.start,t.end+1);if(p.length<2)continue;
+  layer.append(el("polyline",{points:poly(p),fill:"none",stroke:routeColor(r),"stroke-width":3,opacity:.48,"stroke-linecap":"round","stroke-linejoin":"round","stroke-dasharray":"5 3","pointer-events":"none"}));
+ }
+}
+function refreshHistory(){
+ $("historyYear").value=historyYear;$("historySlider").value=historyYear;
+ $("historyToggle").setAttribute("aria-pressed",String(historyOn));$("historyToggle").textContent=historyOn?"歴史地図を非表示":"歴史地図を表示";
+ $("historyCount").textContent=historicalSegments().length+" 参考区間（"+historyYear+"年）";
+ const box=$("historyEvents");box.replaceChildren();
+ const matches=timeline.events.filter(e=>Number(e.date.slice(0,4))<=historyYear).slice().reverse();
+ if(!matches.length)box.append(make("p","small","この年までの登録済み出来事はありません。"));
+ for(const e of matches){const p=make("p","small",e.date+"　"+e.title+" ");const link=make("a","","出典");link.href=e.source;link.target="_blank";link.rel="noopener";p.append(link);box.append(p)}
+ drawMap();
+}
+function setHistoryYear(v){const n=Number(v);if(!Number.isFinite(n))return;historyYear=Math.max(1880,Math.min(2026,Math.floor(n)));historyOn=true;refreshHistory()}
 function drawMap(){
- tileMap();network.replaceChildren();markers.replaceChildren();trainLayer.replaceChildren();
+ tileMap();drawHistoryMap();network.replaceChildren();markers.replaceChildren();trainLayer.replaceChildren();
  for(const r of routes){
   const n=num(r);if(n<2||r===route)continue;
-  pathLine(r.path.slice(0,r.checkpoints[n-1].at+1),{stroke:colors[r.kind]||"#777","stroke-width":r.kind==="current"?3.4:2.5,opacity:.75,"stroke-dasharray":r.kind==="current"?"none":"5 3"});
+  pathLine(r.path.slice(0,r.checkpoints[n-1].at+1),{stroke:routeColor(r),"stroke-width":r.kind==="current"?3.4:2.5,opacity:.75,"stroke-dasharray":r.kind==="current"?"none":"5 3"});
  }
  if(!route)return;
  const n=num(route),cp=route.checkpoints;
- if(n>1){pathLine(route.path.slice(0,cp[n-1].at+1),{stroke:"#fff","stroke-width":9,opacity:.95});pathLine(route.path.slice(0,cp[n-1].at+1),{stroke:colors[route.kind],"stroke-width":5.5})}
+ if(n>1){pathLine(route.path.slice(0,cp[n-1].at+1),{stroke:"#fff","stroke-width":9,opacity:.95});pathLine(route.path.slice(0,cp[n-1].at+1),{stroke:routeColor(route),"stroke-width":5.5})}
  if(showHint&&n<cp.length){const start=n>0?cp[n-1].at:0;pathLine(route.path.slice(start,cp[n].at+1),{stroke:"#a16207","stroke-width":3.5,"stroke-dasharray":"8 6",opacity:.85})}
  const labels=new Set();for(let i=0;i<cp.length;i++){
   const p=cp[i], [x,y]=localPoint(p.coord);if(x<-50||x>W+50||y<-50||y>H+50)continue;
   const complete=i<n,target=i===n,g=el("g",{transform:"translate("+x+" "+y+")",class:"station",role:"button",tabindex:complete||n>=cp.length?"-1":"0","aria-label":p.name+" 建設地点 "+(i+1), "data-station":i});
   const show=complete||target&&showHint||i===0||i===cp.length-1||zoom>=9||cp.length<=15;
-  g.append(el("circle",{r:15,fill:"transparent"}),el("circle",{r:complete?6:7,fill:complete?colors[route.kind]:target&&showHint?"#fbbf24":"#fff",stroke:complete?"#fff":"#34455f","stroke-width":complete?2:2.2}));
+  g.append(el("circle",{r:15,fill:"transparent"}),el("circle",{r:complete?6:7,fill:complete?routeColor(route):target&&showHint?"#fbbf24":"#fff",stroke:complete?"#fff":"#34455f","stroke-width":complete?2:2.2}));
   if(target&&showHint)g.append(el("circle",{r:13,fill:"none",stroke:"#f59e0b","stroke-width":3}));
   const cell=Math.round(x/86)+":"+Math.round(y/24);
   if(show&&(!labels.has(cell)||target&&showHint)){labels.add(cell);g.append(el("text",{x:10,y:-10,"font-size":zoom>=9?15:13,"font-weight":800,fill:"#203047",stroke:"#fff","stroke-width":3.2,"paint-order":"stroke", "pointer-events":"none"},p.name))}
@@ -166,7 +193,7 @@ function nextOptions(r,n){
 function renderDetail(){
  if(!route)return;
  const n=num(route),cp=route.checkpoints,complete=n===cp.length;
- $("routeName").textContent=route.name;$("routeType").textContent=status(route);$("routeType").style.color=colors[route.kind];
+ $("routeName").textContent=route.name;$("routeType").textContent=status(route);$("routeType").style.color=routeColor(route);
  $("routeCount").textContent=n+" / "+cp.length+" 地点";$("routeBar").max=cp.length;$("routeBar").value=n;
  $("routeNote").textContent=route.note;$("routeSource").href=route.source;
  $("date").textContent=(route.opened?"開通・記念日："+route.opened+"　":"開業日：未収録　")+(route.closed?"廃止日："+route.closed:"廃止日："+(route.kind==="current"?"該当なし（収録基準）":"未確認・対象外"));
@@ -226,7 +253,13 @@ try{const k="nijifla_recent_v24",old=JSON.parse(localStorage.getItem(k)||"[]");l
 $("coverage").textContent=data.coverage;
 const counts={};for(const r of routes)counts[r.kind]=(counts[r.kind]||0)+1;
 $("coverageCounts").textContent=Object.entries(counts).map(([k,n])=>kinds[k]+" "+n+"区間").join(" ／ ");
-load();summary();select(routes[0]);
+$("historyToggle").onclick=()=>{historyOn=!historyOn;refreshHistory()};
+$("historySlider").oninput=e=>setHistoryYear(e.target.value);
+$("historyYear").onchange=e=>setHistoryYear(e.target.value);
+$("historyPrev").onclick=()=>setHistoryYear(historyYear-10);
+$("historyNext").onclick=()=>setHistoryYear(historyYear+10);
+for(const y of [1880,1920,1950,1970,1987,2000,2026])$("historyPresets").append(btn(y+"年",()=>setHistoryYear(y),"secondary"));
+load();summary();select(routes[0]);refreshHistory();
 })();
 </script>
 <script src="assets/accessibility.js"></script>
