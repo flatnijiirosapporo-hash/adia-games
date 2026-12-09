@@ -10,7 +10,7 @@
 @media(max-width:900px){.layout{grid-template-columns:220px minmax(0,1fr)}.wrap{padding:12px}.catalog{padding:10px}.map-head{padding:10px}.map-legend{font-size:9px;padding:5px}.map-tools button{font-size:12px}}
 @media(max-width:680px){.layout{display:flex;flex-direction:column}.catalog,.game-area{width:100%;position:static}.routes{max-height:230px;grid-template-columns:repeat(2,minmax(0,1fr))}.route-title{font-size:12px}.hero h1{font-size:28px}.hero p{font-size:13px}.stats{width:100%;min-width:0}.stat{padding:8px}.stat strong{font-size:17px}.toolbar{gap:6px}.toolbar label{font-size:12px}.save-state{margin-left:0;width:100%}.map-shell svg{min-height:260px;aspect-ratio:1000/650}.map-legend{top:4px;left:4px;font-size:9px}.map-info{font-size:10px}.brand{font-size:13px}.top{padding:8px 12px}.mission{grid-template-columns:1fr 1fr}.build-panel{padding:12px}.mobile-note{display:block;font-size:11px;color:var(--muted);margin:6px 0 0}.overall{flex-wrap:wrap}.route{min-height:72px}.choices{gap:6px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style>
+.history-camera{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:7px 0}.history-camera button[aria-pressed=true]{background:#087c65;color:#fff;border-color:#087c65}.history-camera small{font-weight:700}.history-feedback{animation:historyFeedback .28s ease-out both}.history-build-pulse{transform-box:fill-box;transform-origin:center;animation:historyPulse .65s ease-out both}@keyframes historyFeedback{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}@keyframes historyPulse{from{opacity:1;transform:scale(.8)}to{opacity:0;transform:scale(2.8)}}.rail-motion #map{touch-action:none}@media(prefers-reduced-motion:reduce){.history-feedback,.history-build-pulse{animation:none!important}}</style>
 </head>
 <body>
 <header class="top"><div class="nav"><a href="index.html">← TOP</a><span class="brand">にじフラ ワールド　｜　北海道鉄道開拓史</span><a href="hokkaido_rail_company.html" style="background:#007c59;padding:8px 12px;border-radius:8px">鉄道会社経営</a><a href="hokkaido_rail_free.html" style="background:#285da8;padding:8px 12px;border-radius:8px">自由建設・廃線復活</a><a href="hokkaido_rail_region.html">都市・地域発展</a><a href="hokkaido_rail_cab.html">運転士</a><a class="niji-record-link" href="records.html">記録</a><span class="pill">2026 / Adventure</span></div></header>
@@ -27,7 +27,7 @@
 <div class="list-count" id="listCount"></div><div class="routes" id="routes" aria-label="建設区間"></div>
 </aside>
 <div class="game-area">
-<section class="panel map-panel"><div class="map-head"><h2 class="heading">北海道 建設マップ</h2><div class="map-tools"><button id="overviewMap" type="button">全道</button><button id="fit" type="button">選択路線</button><button id="zoomMinus" type="button" class="zoom" aria-label="縮小">−</button><button id="zoomPlus" type="button" class="zoom" aria-label="拡大">＋</button></div></div>
+<section class="panel map-panel"><div class="map-head"><h2 class="heading">北海道 建設マップ</h2><div class="map-tools"><button id="overviewMap" type="button">全道</button><button id="fit" type="button">選択路線</button><button id="zoomMinus" type="button" class="zoom" aria-label="縮小">−</button><button id="zoomPlus" type="button" class="zoom" aria-label="拡大">＋</button></div></div><div class="history-camera"><button id="historyFollow" type="button" aria-pressed="false">◎ 列車追従 オフ</button><small id="historyCameraStatus" role="status">手動カメラ</small></div>
 <div class="map-shell"><svg id="map" viewBox="0 0 1000 650" aria-label="北海道地図。駅を選んで線路を建設できます。"><rect width="1000" height="650" fill="#dceef6"/><g id="tiles"></g><g id="historyLayer"></g><g id="network"></g><g id="markers"></g><g id="trainLayer" pointer-events="none"></g></svg><div class="map-legend"><span class="key" style="background:#008b62"></span>現役 建設済<br><span class="key" style="background:#d97706"></span>廃止 建設済<br><span class="key" style="background:#64748b"></span>旧線・関連<br><span class="key" style="background:#8b5cf6"></span>未成線</div></div>
 <div class="map-info"><span id="zoomText">地図レベル 7</span><div class="pan"><button id="panW" aria-label="西へ移動">←</button><button id="panN" aria-label="北へ移動">↑</button><button id="panS" aria-label="南へ移動">↓</button><button id="panE" aria-label="東へ移動">→</button></div><a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル（淡色地図）</a></div>
 </section>
@@ -51,11 +51,11 @@
 <script src="assets/hokkaido_rail_fleet_v4.js?v=20261209-10"></script>
 <script src="assets/hokkaido_rail_story_v19.js?v=20261209-19"></script>
 <script src="assets/hokkaido_rail_arcade_v17.js?v=20261209-17"></script>
-<script src="assets/hokkaido_rail_motion_v20.js?v=20261209-20"></script>
+<script src="assets/hokkaido_rail_motion_v20.js?v=20261209-20"></script><script src="assets/hokkaido_rail_motion_v21.js?v=20261209-21"></script>
 <script>
 (function app(){
 "use strict";
-const motion=window.HOKKAIDO_MOTION;
+const motion=window.HOKKAIDO_MOTION,plus=window.HOKKAIDO_MOTION_PLUS;
 const data=window.HOKKAIDO_RAIL_DATA;
 const $=id=>document.getElementById(id);
 if(!data?.routes?.length){$("fatal").hidden=false;$("workspace").hidden=true;return}
@@ -68,11 +68,11 @@ const routeColor=r=>r.color||colors[r.kind]||"#64748b";
 let arcade=null;const storyEngine=window.HOKKAIDO_RAIL_STORY_FACTORY(routes,window.HOKKAIDO_RAIL_FLEET.fleet,window.HOKKAIDO_RAIL_TIMELINE.events);
 let slot=1,store={progress:{},attempts:0,hints:0,story:storyEngine.fresh()},route=null,filter="all",year=2026,search="",level="easy",showHint=false,zoom=7,center=[43.4,142.5],drag=null,ignoreClick=false,trainFrame=0,trainToken=0,record=null,started=Date.now();
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const svg=$("map"),tiles=$("tiles"),network=$("network"),markers=$("markers"),trainLayer=$("trainLayer");
+const svg=$("map"),tiles=$("tiles"),network=$("network"),markers=$("markers"),trainLayer=$("trainLayer");let following=false,followBusy=false;const camera=plus.camera({layers:[tiles,$("historyLayer"),network,markers,trainLayer],width:W,height:H,project,unproject,clamp:clampCenter,center:()=>center,set:c=>{center=c},draw:()=>{followBusy=true;try{drawMap()}finally{followBusy=false}},enabled:()=>following&&!!operation&&!opPaused,mode:motion.mode});function followUI(){const b=$("historyFollow");b.setAttribute("aria-pressed",String(following));motion.text(b,following?"◎ 列車追従 オン":"◎ 列車追従 オフ");motion.text($("historyCameraStatus"),following?(operation?(opPaused?"追従一時停止":"列車を追従中"):"運行開始を待機"):"手動カメラ")}function disableFollow(){if(following){following=false;camera.settle();followUI()}}$("historyFollow").onclick=()=>{if(following){disableFollow();return}if(motion.mode()==="off"){announce("追従には標準または軽量の画面演出を選択してください。","retry");return}following=true;if(operation){camera.clear();center=clampCenter(fleetEngine.sample(operation,opElapsed).coord);zoom=Math.max(zoom,10);drawMap();updateZoom()}followUI()};
 function el(tag,attrs={},text){const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(text!=null)n.textContent=text;return n}
 function make(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
 function btn(text,fn,cls=""){const b=make("button",cls,text);b.type="button";b.addEventListener("click",fn);return b}
-function announce(text,tone=""){ $("feedback").textContent=text;$("feedback").dataset.tone=tone}
+function announce(text,tone=""){const n=$("feedback");motion.text(n,text);n.dataset.tone=tone;n.classList.remove("history-feedback");if(tone&&motion.mode()!=="off"){void n.offsetWidth;n.classList.add("history-feedback")}}
 function num(r){return Math.max(0,Math.min(r.checkpoints.length,Math.floor(Number(store.progress[r.id])||0)))}
 function ratio(r){return num(r)/r.checkpoints.length}
 function total(){const complete=routes.filter(r=>num(r)===r.checkpoints.length).length;const done=routes.reduce((s,r)=>s+num(r),0);const all=routes.reduce((s,r)=>s+r.checkpoints.length,0);return {complete,done,all}}
@@ -164,23 +164,23 @@ function drawMap(){
  }
 }
 function clampCenter(c){return [Math.max(40.2,Math.min(46.1,c[0])),Math.max(138.5,Math.min(146.7,c[1]))]}
-function fitRoute(r){
+function fitRoute(r){disableFollow();
  const lats=r.path.map(p=>p[0]),lons=r.path.map(p=>p[1]);const lo=[Math.min(...lats),Math.min(...lons)],hi=[Math.max(...lats),Math.max(...lons)];
  center=[(lo[0]+hi[0])/2,(lo[1]+hi[1])/2];zoom=7;
  for(let z=12;z>=5;z--){const a=project(lo,z),b=project(hi,z);if(Math.abs(a[0]-b[0])<W*.74&&Math.abs(a[1]-b[1])<H*.72){zoom=z;break}}
  drawMap();updateZoom()
 }
 function updateZoom(){$("zoomText").textContent="地図レベル "+zoom}
-function zoomBy(d){zoom=Math.max(6,Math.min(15,zoom+d));drawMap();updateZoom()}
-function pan(dx,dy){const [x,y]=project(center);center=clampCenter(unproject(x+dx,y+dy));drawMap()}
-function pointFocus(){if(!route)return;const p=route.checkpoints[Math.min(num(route),route.checkpoints.length-1)];center=p.coord.slice();zoom=Math.max(zoom,10);drawMap();updateZoom()}
+function zoomBy(d,p=[W/2,H/2]){disableFollow();const z=Math.max(6,Math.min(15,zoom+d));if(z===zoom)return;const c=plus.anchor(project(center),p,W,H,zoom,z);zoom=z;center=clampCenter(unproject(c[0],c[1]));drawMap();updateZoom()}
+function pan(dx,dy){disableFollow();const [x,y]=project(center);center=clampCenter(unproject(x+dx,y+dy));drawMap()}
+function pointFocus(){if(!route)return;disableFollow();const p=route.checkpoints[Math.min(num(route),route.checkpoints.length-1)];center=p.coord.slice();zoom=Math.max(zoom,10);drawMap();updateZoom()}
 function screenDelta(ev){const rect=svg.getBoundingClientRect(),scale=Math.min(rect.width/W,rect.height/H);return [ev.clientX/scale,ev.clientY/scale]}
-svg.addEventListener("pointerdown",e=>{if(e.button!==0||e.target.closest?.(".station"))return;const p=screenDelta(e);drag={id:e.pointerId,x:p[0],y:p[1],center:project(center),moved:false};svg.setPointerCapture(e.pointerId)});
+svg.addEventListener("pointerdown",e=>{if(e.button!==0||e.target.closest?.(".station"))return;disableFollow();const p=screenDelta(e);drag={id:e.pointerId,x:p[0],y:p[1],center:project(center),moved:false};svg.setPointerCapture(e.pointerId)});
 const queueMap=motion.frame(drawMap);
 svg.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;const [x,y]=screenDelta(e);if(Math.abs(x-drag.x)+Math.abs(y-drag.y)<5&&!drag.moved)return;drag.moved=true;center=clampCenter(unproject(drag.center[0]-(x-drag.x),drag.center[1]-(y-drag.y)));queueMap()});
 function endDrag(){if(!drag)return;ignoreClick=drag.moved;drag=null;queueMap.flush();setTimeout(()=>ignoreClick=false,150)}
 svg.addEventListener("pointerup",endDrag);svg.addEventListener("pointercancel",endDrag);
-const wheelZoom=motion.frame(zoomBy);svg.addEventListener("wheel",e=>{e.preventDefault();wheelZoom(e.deltaY<0?1:-1)},{passive:false});
+function wheelPoint(ev){const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;const m=svg.getScreenCTM();if(!m)return [W/2,H/2];const q=p.matrixTransform(m.inverse());return [q.x,q.y]}svg.addEventListener("wheel",plus.wheel((d,ev)=>zoomBy(d,wheelPoint(ev))),{passive:false});
 function nextOptions(r,n){
  const cp=r.checkpoints,rest=cp.map((p,i)=>i).filter(i=>i>=n&&i!==n);
  rest.sort((a,b)=>Math.abs(a-n)-Math.abs(b-n));
@@ -219,6 +219,7 @@ function choose(i){
  if(i!==n){store.attempts++;save();announce("おしい！ 次の地点をもう一度考えてみよう。","retry");return}
  if(arcade&&!arcade.gate("build",route.name+"・"+cp[i].name))return;
  stopTrain();store.progress[route.id]=n+1;showHint=false;save();summary();drawCatalog();renderDetail();drawMap();arcade?.refresh();
+ const builtMarker=markers.querySelector(`[data-station="${i}"]`);if(builtMarker&&motion.mode()!=="off"){const pulse=el("circle",{r:8,fill:"none",stroke:"#e2a624","stroke-width":3,class:"history-build-pulse","pointer-events":"none"});builtMarker.append(pulse);pulse.addEventListener("animationend",()=>pulse.remove(),{once:true})}
  if(n+1===cp.length){announce("路線完成！ 列車を走らせてみよう。","ok");if(n>0&&opPlan)startOperation()}
  else{announce("建設成功！ "+cp[i].name+" に到着。","ok");const p=localPoint(cp[n+1].coord);if(p[0]<40||p[0]>W-40||p[1]<40||p[1]>H-40){center=cp[n+1].coord.slice();drawMap()}}
 }
@@ -246,17 +247,17 @@ function renderOperationPlan(){
  const table=make("table");table.style.width="100%";const head=make("tr");for(const h of ["地点","到着","出発"])head.append(make("th","",h));table.append(head);
  for(const st of p.schedule){const tr=make("tr");for(const x of [st.name,fleetEngine.timeText(p.startMinute+st.arrive),fleetEngine.timeText(p.startMinute+st.depart)]){const td=make("td","",x);td.style.padding="5px";tr.append(td)}table.append(tr)}out.append(table)
 }
-function drawOperation(){if(!operation||!fleetEngine)return;const p=operation,s=fleetEngine.sample(p,opElapsed),xy=localPoint(s.coord);motion.markers(trainLayer,[{key:p.vehicle.id,x:xy[0],y:xy[1]}],()=>{const g=el("g",{"pointer-events":"none"});g.append(fleetEngine.marker(p.vehicle,0,0));return g});motion.text($("opClock"),fleetEngine.timeText(p.startMinute+opElapsed));motion.text($("opStatus"),opPaused?"一時停止中":s.kind==="end"?"到着":s.kind==="stop"?"停車："+s.next:"走行中 → "+s.next);$("opProgress").value=s.progress*100}
-function stopOperation(){operation=null;opPaused=false;opLast=0;$("opPause").textContent="一時停止";$("opPause").disabled=true;$("opStop").disabled=true;$("opRun").disabled=!opPlan}
-function startOperation(){if(!opPlan||!storyEngine.canBuild(store.story,route.id)||!storyEngine.canUse(store.story,opPlan.vehicle.id))return;if(arcade&&!arcade.gate("run",route.name)){stopTrain();return}stopTrain();operation=opPlan;opElapsed=0;opLast=0;opPaused=false;$("opRun").disabled=true;$("opPause").disabled=false;$("opStop").disabled=false;$("trainBtn").textContent="■ 運行を止める";const token=trainToken;
+function drawOperation(now=performance.now()){if(!operation||!fleetEngine)return;const p=operation,s=fleetEngine.sample(p,opElapsed);if(following&&!followBusy)camera.track(s.coord,now);const xy=localPoint(s.coord);motion.markers(trainLayer,[{key:p.vehicle.id,x:xy[0],y:xy[1]}],()=>{const g=el("g",{"pointer-events":"none"});g.append(fleetEngine.marker(p.vehicle,0,0));return g});motion.text($("opClock"),fleetEngine.timeText(p.startMinute+opElapsed));motion.text($("opStatus"),opPaused?"一時停止中":s.kind==="end"?"到着":s.kind==="stop"?"停車："+s.next:"走行中 → "+s.next);$("opProgress").value=s.progress*100}
+function stopOperation(){camera.settle();operation=null;opPaused=false;opLast=0;$("opPause").textContent="一時停止";$("opPause").disabled=true;$("opStop").disabled=true;$("opRun").disabled=!opPlan;followUI()}
+function startOperation(){if(!opPlan||!storyEngine.canBuild(store.story,route.id)||!storyEngine.canUse(store.story,opPlan.vehicle.id))return;if(arcade&&!arcade.gate("run",route.name)){stopTrain();return}stopTrain();operation=opPlan;opElapsed=0;opLast=0;opPaused=false;$("opRun").disabled=true;$("opPause").disabled=false;$("opStop").disabled=false;$("trainBtn").textContent="■ 運行を止める";const token=trainToken;if(following&&motion.mode()!=="off"){center=clampCenter(fleetEngine.sample(operation,0).coord);zoom=Math.max(zoom,10);drawMap();updateZoom()}followUI();
  if(motion.mode()==="off"){opElapsed=operation.totalMinutes;drawOperation();storyRunComplete();stopOperation();$("trainBtn").textContent="🚆 列車を走らせる";return}
- function tick(now){if(token!==trainToken||!operation)return;const delta=opLast?Math.min(100,now-opLast):0;opLast=now;if(!opPaused)opElapsed=Math.min(operation.totalMinutes,opElapsed+delta/1000*operation.totalMinutes/Math.max(12,Math.min(70,operation.totalMinutes/2))*Number($("opSpeed").value));drawOperation();if(opElapsed>=operation.totalMinutes){trainFrame=0;storyRunComplete();stopOperation();$("trainBtn").textContent="🚆 列車を走らせる";announce("列車が終点に到着しました。","ok");return}trainFrame=requestAnimationFrame(tick)}
+ function tick(now){if(token!==trainToken||!operation)return;const delta=opLast?Math.min(100,now-opLast):0;opLast=now;if(!opPaused)opElapsed=Math.min(operation.totalMinutes,opElapsed+delta/1000*operation.totalMinutes/Math.max(12,Math.min(70,operation.totalMinutes/2))*Number($("opSpeed").value));drawOperation(now);if(opElapsed>=operation.totalMinutes){trainFrame=0;storyRunComplete();stopOperation();$("trainBtn").textContent="🚆 列車を走らせる";announce("列車が終点に到着しました。","ok");return}trainFrame=requestAnimationFrame(tick)}
  trainFrame=requestAnimationFrame(tick)}
 function initOperations(){$("manualCab").onclick=()=>{const p=new URLSearchParams({route:route.id,vehicle:$("opVehicle").value,slot:String(slot),built:num(route)>=2?"1":"0"});location.href="hokkaido_rail_cab.html?"+p.toString()};if(!fleetEngine){$("opSummary").textContent="車両データが読み込めませんでした。";$("opRun").disabled=true;return}
  for(const v of fleetEngine.fleet){const d=make("div");d.style.cssText="padding:9px;border-bottom:1px solid #d8e3ec;border-left:5px solid "+v.color;d.append(make("strong","",v.name+" ｜ "+v.kind),fleetEngine.preview(v),make("p","small",v.period+"。"+v.desc));for(const [i,url] of v.sources.entries()){const l=make("a","","資料"+(i+1)+" ");l.href=url;l.target="_blank";l.rel="noopener";d.append(l)}$("fleetCatalog").append(d)}
  $("opSearch").oninput=()=>{stopTrain();updateOperations()};
  for(const id of ["opMode","opYear","opVehicle","opDirection","opService","opDeparture"]){$(id).onchange=()=>{stopTrain();if(id==="opMode"||id==="opYear")updateOperations();else renderOperationPlan()}}
- $("opRun").onclick=startOperation;$("opStop").onclick=()=>{stopTrain();$("opStatus").textContent="運行終了"};$("opPause").onclick=()=>{if(!operation)return;opPaused=!opPaused;$("opPause").textContent=opPaused?"再開":"一時停止"};
+ $("opRun").onclick=startOperation;$("opStop").onclick=()=>{stopTrain();$("opStatus").textContent="運行終了"};$("opPause").onclick=()=>{if(!operation)return;opPaused=!opPaused;$("opPause").textContent=opPaused?"再開":"一時停止";if(opPaused)camera.settle();followUI()};
 }
 function stopTrain(){stopOperation();trainToken++;if(trainFrame)cancelAnimationFrame(trainFrame);trainFrame=0;trainLayer.replaceChildren();$("trainBtn").textContent="🚆 列車を走らせる"}
 function runTrain(){
@@ -274,7 +275,7 @@ function runTrain(){
 $("trainBtn").onclick=()=>{if(trainFrame){stopTrain();return}if(opPlan)startOperation();else announce("選択した車両・年代では運行できません。設定を変更してください。","retry")};
 $("hintBtn").onclick=()=>{if(!route||num(route)>=route.checkpoints.length)return;if(!showHint){store.hints++;save();arcade?.refresh()}showHint=true;renderDetail();drawMap();announce("次の地点を金色の丸で表示したよ。","ok")};
 $("undoBtn").onclick=()=>{if(!route||!num(route))return;stopTrain();store.progress[route.id]=num(route)-1;showHint=false;save();summary();renderDetail();drawCatalog();drawMap();arcade?.refresh();announce("ひとつ前の建設に戻しました。")};
-$("fit").onclick=()=>route&&fitRoute(route);$("overviewMap").onclick=()=>{center=[43.4,142.5];zoom=7;drawMap();updateZoom()};
+$("fit").onclick=()=>route&&fitRoute(route);$("overviewMap").onclick=()=>{disableFollow();center=[43.4,142.5];zoom=7;drawMap();updateZoom()};
 $("zoomPlus").onclick=()=>zoomBy(1);$("zoomMinus").onclick=()=>zoomBy(-1);$("focusPoint").onclick=pointFocus;
 $("panN").onclick=()=>pan(0,-H/4);$("panS").onclick=()=>pan(0,H/4);$("panW").onclick=()=>pan(-W/4,0);$("panE").onclick=()=>pan(W/4,0);
 $("filter").onchange=()=>{filter=$("filter").value;$("yearWrap").hidden=filter!=="dated";drawCatalog()};
