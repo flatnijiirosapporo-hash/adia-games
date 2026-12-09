@@ -55,7 +55,7 @@
   </section>
 
   <section class="home-section" id="allGames" aria-labelledby="gamesTitle">
-    <div class="home-section-head"><div><h2 id="gamesTitle">ゲームをえらぶ</h2><p><span id="gameCount">88</span>種類</p></div></div>
+    <div class="home-section-head"><div><h2 id="gamesTitle">ゲームをえらぶ</h2><p><span id="gameCount">91</span>種類</p></div></div>
     <div class="purpose-grid" id="purposeGrid" role="group" aria-label="ゲームカテゴリ"></div>
     <div class="game-tools"><input id="gameSearch" type="search" placeholder="ゲーム名・学習内容で検索" aria-label="ゲームを検索"><button id="clearSearch" type="button">検索をクリア</button></div>
     <div class="filter-row" aria-label="ゲーム絞り込み">
@@ -64,6 +64,33 @@
       <label>時間<select id="timeFilter"><option value="">すべて</option><option>1〜3分</option><option>3〜5分</option><option>5〜10分</option></select></label>
     </div>
     <div class="home-game-grid" id="gameGrid">
+<article class="home-game-card" data-id="clockReading">
+  <button type="button" class="fav-btn" aria-label="お気に入りに追加" title="お気に入り">★</button>
+  <a class="game-card-link" href="challenge_daily_v26.html?mode=clock&amp;v=20261209-1" aria-label="時計をよもうを開く">
+    <div class="g-icon">🕒</div><h3>時計をよもう</h3><p>アナログ時計を見て時刻をえらぼう。3段階の難易度で練習</p>
+    <div class="profile-row"><span>⏱ 3〜5分</span><span>🎯 低学年〜</span></div>
+    <div class="profile-row"><span class="diff" aria-label="むずかしさ 2 / 3">むずかしさ ●●○</span></div>
+    <div class="g-foot"><span class="cat-pill">生活</span><span class="play-link">あそぶ →</span></div>
+  </a>
+</article>
+<article class="home-game-card" data-id="ruleSwitch">
+  <button type="button" class="fav-btn" aria-label="お気に入りに追加" title="お気に入り">★</button>
+  <a class="game-card-link" href="challenge_daily_v26.html?mode=switch&amp;v=20261209-1" aria-label="ルールチェンジを開く">
+    <div class="g-icon">🔄</div><h3>ルールチェンジ</h3><p>色と形のルールを切り替えながら、見本と合うカードを選ぶ</p>
+    <div class="profile-row"><span>⏱ 3〜5分</span><span>🎯 低学年〜</span></div>
+    <div class="profile-row"><span class="diff" aria-label="むずかしさ 2 / 3">むずかしさ ●●○</span></div>
+    <div class="g-foot"><span class="cat-pill">認知</span><span class="play-link">あそぶ →</span></div>
+  </a>
+</article>
+<article class="home-game-card" data-id="dailySequence">
+  <button type="button" class="fav-btn" aria-label="お気に入りに追加" title="お気に入り">★</button>
+  <a class="game-card-link" href="challenge_daily_v26.html?mode=sequence&amp;v=20261209-1" aria-label="じゅんばんミッションを開く">
+    <div class="g-icon">🧺</div><h3>じゅんばんミッション</h3><p>手洗いや手紙など、生活の行動を順番に並べよう</p>
+    <div class="profile-row"><span>⏱ 3〜5分</span><span>🎯 低学年〜</span></div>
+    <div class="profile-row"><span class="diff" aria-label="むずかしさ 2 / 3">むずかしさ ●●○</span></div>
+    <div class="g-foot"><span class="cat-pill">生活</span><span class="play-link">あそぶ →</span></div>
+  </a>
+</article>
 <article class="home-game-card" data-id="tensec">
   <button type="button" class="fav-btn" aria-label="お気に入りに追加" title="お気に入り">★</button>
   <a class="game-card-link" href="tkk_games.html?game=tensec&v=20260902-q500-1" aria-label="10びょうチャレンジを開く">
@@ -876,6 +903,9 @@
 <script src="assets/result_store.js"></script>
 <script id="embeddedGameCatalog">
 window.NIJI_GAMES = [
+  {"id":"clockReading","title":"時計をよもう","icon":"🕒","cat":"生活","desc":"アナログ時計を見て時刻をえらぼう。3段階の難易度で練習","tags":["新着","時計","時刻","時間","生活"],"href":"challenge_daily_v26.html?mode=clock&v=20261209-1","profile":{"difficulty":2,"age":"低学年〜","minutes":"3〜5分","aim":"時刻の理解・生活時間"}},
+  {"id":"ruleSwitch","title":"ルールチェンジ","icon":"🔄","cat":"認知","desc":"色と形のルールを切り替えながら、見本と合うカードを選ぶ","tags":["新着","色","形","切り替え","注意"],"href":"challenge_daily_v26.html?mode=switch&v=20261209-1","profile":{"difficulty":2,"age":"低学年〜","minutes":"3〜5分","aim":"注意の切り替え・認知の柔軟性"}},
+  {"id":"dailySequence","title":"じゅんばんミッション","icon":"🧺","cat":"生活","desc":"手洗いや手紙など、生活の行動を順番に並べよう","tags":["新着","手順","順序","生活","計画"],"href":"challenge_daily_v26.html?mode=sequence&v=20261209-1","profile":{"difficulty":2,"age":"低学年〜","minutes":"3〜5分","aim":"手順の理解・見通し・計画"}},
   {id:'tensec',title:'10びょうチャレンジ',icon:'⏱️',cat:'じかん・抑制',desc:'「いま10秒！」と思った瞬間に止める体内時計ゲーム',tags:['自立活動','時間']},
   {id:'directions',title:'うえ・した・みぎ・ひだり',icon:'🧭',cat:'ビジョン',desc:'表示された方向をすばやくタップ',tags:['空間認知','反応']},
   {id:'janken',title:'ジャンケンをおぼえよう',icon:'✊',cat:'SST',desc:'学習モードと勝負モードでルールを練習',tags:['ルール','SST']},
