@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>にじフラ チャレンジ</title>
+<link rel="icon" href="nijifla_icon.png">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:linear-gradient(145deg,#eef8ff,#fff7e9);color:#203044;font-family:system-ui,"Yu Gothic","Hiragino Sans",sans-serif;font-size:18px;line-height:1.65;min-height:100vh}
+.wrap{width:min(940px,94vw);margin:auto}.top{background:white;border-bottom:1px solid #dbe3ef}.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0}.nav a{font-weight:800;color:#334a78;text-decoration:none}.pill{background:#eef2ff;padding:5px 14px;border-radius:999px;color:#3730a3;font-weight:800}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.3;margin:22px 0 8px}h2{font-size:clamp(23px,4vw,32px);line-height:1.4;margin:12px 0;text-align:center}.lead{color:#475569;margin:8px 0}.panel{background:white;border:1px solid #dbe4ed;box-shadow:0 12px 35px #1e293b12;border-radius:26px;padding:clamp(14px,4vw,28px);margin:22px 0}
+button{font:inherit;line-height:1.4;min-height:54px;cursor:pointer;font-weight:800;border:2px solid #dbe3ef;background:#fff;color:#203044;border-radius:16px;padding:12px 16px;touch-action:manipulation}button:disabled{cursor:default}button:focus-visible,a:focus-visible{outline:4px solid #d97706;outline-offset:3px}button.primary{background:#3158bc;color:white;border-color:#3158bc}button[aria-pressed=true]{border-color:#3158bc;background:#eef2ff;color:#253f91;box-shadow:inset 0 0 0 1px #3158bc}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0}.levels{display:grid;gap:10px}.level{text-align:left}.stats{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:800;font-variant-numeric:tabular-nums}.stats span{background:#eef2ff;border-radius:10px;padding:7px 12px}progress{width:100%;height:12px;accent-color:#3158bc;margin:12px 0}
+#visual{min-height:120px;display:flex;align-items:center;justify-content:center;margin:12px 0}.clock{width:min(100%,300px);display:block}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.choices.single{grid-template-columns:1fr}.answer{min-height:70px;font-size:clamp(18px,4vw,24px);word-break:normal;overflow-wrap:anywhere;background:#f8fbff;border-color:#bdcfea}.answer.correct{background:#dcfce7;color:#166534;border-color:#16a34a}.answer.retry{border-color:#d97706;background:#fff7ed}.answer:disabled:not(.correct){opacity:.65}.sample{background:#f1f5f9;border-radius:18px;padding:10px 28px;text-align:center}.shape-card{display:flex;flex-direction:column;align-items:center;gap:4px}.shape{width:clamp(58px,13vw,90px);height:auto}.steps{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;padding:0;margin:0;width:100%;counter-reset:steps}.steps li{counter-increment:steps;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dashed #cbd5e1;border-radius:12px;text-align:center;padding:8px;font-size:16px}.steps li:before{content:counter(steps);font-size:14px;font-weight:800;color:#64748b}.steps .current{border-color:#3158bc;background:#eef2ff}
+#feedback{text-align:center;min-height:1.8em;font-weight:800;color:#475569;margin:12px 0}#feedback[data-tone=ok]{color:#166534}#feedback[data-tone=retry]{color:#92400e}#hint{padding:12px;background:#fff7ed;border-radius:12px;color:#78350f;text-align:center}.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.results div{background:#eff6ff;border-radius:14px;padding:16px 8px;text-align:center}.results strong{display:block;font-size:clamp(24px,6vw,40px);color:#3158bc}.results span{font-size:14px}.small{font-size:14px;color:#475569}.center{text-align:center}footer{text-align:center;color:#64748b;font-size:14px;padding:16px}.focus-mode .top,.focus-mode h1,.focus-mode .lead,.focus-mode footer{display:none}.niji-focus-exit{position:fixed;right:12px;bottom:12px;z-index:20;background:white}.niji-focus-toggle{font-size:14px;min-height:42px}
+@media(max-width:420px){.choices{gap:8px}.answer{padding:10px 7px}.results{grid-template-columns:1fr}.nav{gap:8px}.steps{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap nav"><a href="index.html">← TOP</a><span class="pill">にじフラ</span></div></header>
+<main class="wrap">
+<h1 id="title">にじフラ チャレンジ</h1><p id="intro" class="lead"></p>
+<section id="start" class="panel">
+<h2>むずかしさをえらぼう</h2><div id="levels" class="levels" role="group" aria-label="むずかしさ"></div>
+<p id="goal" class="small"></p><p>全10問。時間制限はありません。ヒントを使っても、何回えらび直しても大丈夫！</p>
+<div class="actions"><button id="startBtn" class="primary" type="button">スタート</button></div>
+</section>
+<section id="play" class="panel play-card" hidden>
+<div class="stats"><span>問題 <b id="progress">1 / 10</b></span><span>ヒントなし・一発正解 <b id="score">0 問</b></span></div>
+<progress id="progressBar" max="10" value="0" aria-label="完了した問題数"></progress>
+<h2 id="question" tabindex="-1"></h2><div id="visual"></div><div id="choices" class="choices"></div>
+<p id="feedback" role="status" aria-live="polite"></p><p id="hint" role="status" hidden></p>
+<div class="actions"><button id="hintBtn" type="button">ヒント</button><button id="next" class="primary" type="button" hidden>つぎへ</button></div>
+</section>
+<section id="result" class="panel" hidden>
+<h2 id="resultTitle" tabindex="-1">🎉 最後までできたね！</h2>
+<p class="center">10問のチャレンジ完了！ <span id="finalLevel"></span></p>
+<div class="results"><div><strong id="finalScore">0/10</strong><span>ヒントなし・一発正解</span></div><div><strong id="finalHints">0</strong><span>ヒントを使った問題</span></div><div><strong id="finalErrors">0</strong><span>えらび直した回数</span></div></div>
+<p id="recordStatus" role="status" class="center small"></p>
+<div class="actions"><button id="retryBtn" class="primary" type="button">もういちど</button><button id="levelBtn" type="button">難易度をかえる</button><button id="reportBtn" type="button">A4評価へ</button></div>
+<p class="small center">結果は活動の振り返りのための参考です。診断や能力の判定を行うものではありません。</p>
+</section>
+</main>
+<footer>にじいろクラス フラット札幌</footer>
+<script src="assets/result_store.js"></script>
+<script>
+function createEngine(){
+ const modes={
+  clock:{id:'clockReading',title:'時計をよもう',icon:'🕒',category:'生活',lead:'長いはりと短いはりを見て、何時何分かえらぼう。',levels:['1時間・30分','5分きざみ','1分きざみ'],aim:'時刻の理解・生活時間'},
+  switch:{id:'ruleSwitch',title:'ルールチェンジ',icon:'🔄',category:'認知',lead:'「色」か「形」のルールをよく見て、見本と合うカードをえらぼう。',levels:['ゆっくり切り替え','2問ごとに切り替え','1問ごとに切り替え'],aim:'注意の切り替え・認知の柔軟性'},
+  sequence:{id:'dailySequence',title:'じゅんばんミッション',icon:'🧺',category:'生活',lead:'生活のなかの行動を、最初から順番にえらぼう。',levels:['3ステップ','4ステップ','5ステップ'],aim:'手順の理解・見通し・計画'}
+ };
+ const sequences=[
+ ['手をあらう',['水を出す','手をぬらす','せっけんであらう','水であわを流す','手をふく']],
+ ['手紙を出す',['紙を用意する','手紙を書く','封筒に入れる','切手をはる','ポストに入れる']],
+ ['えんぴつを使う',['えんぴつを用意する','えんぴつをけずる','けずれたか見る','紙に文字を書く','筆箱にしまう']],
+ ['お花に水をあげる',['じょうろを用意する','じょうろに水を入れる','花のところへ運ぶ','土に水をあげる','じょうろを片づける']],
+ ['本を読む',['読む本をえらぶ','本をひらく','お話を読む','本をとじる','本だなに戻す']],
+ ['ぬりえをする',['ぬりえを用意する','色えんぴつを用意する','ぬる場所を決める','色をぬる','できた絵を見る']],
+ ['プレゼントをつつむ',['プレゼントを用意する','包装紙を広げる','プレゼントを包む','テープでとめる','相手にわたす']],
+ ['水とうを用意する',['空の水とうを用意する','ふたを開ける','飲み物を入れる','ふたをしめる','かばんに入れる']],
+ ['パズルをする',['パズルの箱を開ける','ピースを出す','ピースを組み合わせる','絵を完成させる','ピースを箱に戻す']],
+ ['紙ひこうきを作る',['紙を1枚用意する','紙を折る','つばさを作る','形を整える','ひこうきを飛ばす']]
+ ];
+ const colors=[{name:'赤',fill:'#dc2626'},{name:'青',fill:'#2563eb'},{name:'黄',fill:'#eab308'},{name:'緑',fill:'#16a34a'}];
+ const shapes=['まる','さんかく','しかく','ほし'];
+ function shuffle(list){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+ function pick(list){return list[Math.floor(Math.random()*list.length)]}
+ function clockText(t){return t.h+'時'+(t.m===0?'ちょうど':String(t.m)+'分')}
+ function clockKey(t){return t.h+':'+t.m}
+ function rounds(mode,level){
+  if(!modes[mode]||!Number.isInteger(level)||level<0||level>2)throw new Error('invalid mode/level');
+  if(mode==='clock'){
+   const mins=level===0?[0,30]:Array.from({length:level===1?12:60},(_,i)=>i*(level===1?5:1));
+   const pool=Array.from({length:12},(_,i)=>mins.map(m=>({h:i+1,m}))).flat();
+   return shuffle(pool).slice(0,10).map(t=>{
+    const others=shuffle(pool.filter(x=>clockKey(x)!==clockKey(t)));
+    const candidates=[t,{h:t.h%12+1,m:t.m},{h:t.h,m:mins[(mins.indexOf(t.m)+1)%mins.length]},...others];
+    const unique=[...new Map(candidates.map(x=>[clockKey(x),x])).values()].slice(0,4);
+    return {t,options:shuffle(unique),answer:clockKey(t)};
+   });
+  }
+  if(mode==='switch'){
+   const first=pick(['color','shape']);
+   return Array.from({length:10},(_,i)=>{
+    const group=Math.floor(i/[5,2,1][level]);
+    const rule=group%2===0?first:first==='color'?'shape':'color';
+    const c=pick([0,1,2,3]),s=pick([0,1,2,3]),dc=pick([0,1,2,3].filter(n=>n!==c)),ds=pick([0,1,2,3].filter(n=>n!==s));
+    const options=[{c,s:ds},{c:dc,s},{c:dc,s:ds}].map(x=>({...x,key:x.c+':'+x.s}));
+    return {rule,sample:{c,s},options:shuffle(options),answer:options.find(x=>rule==='color'?x.c===c:x.s===s).key};
+   });
+  }
+  return shuffle(sequences).map(([title,all])=>{
+   const indexes=[[0,2,4],[0,1,3,4],[0,1,2,3,4]][level];
+   const steps=indexes.map(i=>all[i]);
+   return {title,steps,options:shuffle(steps)};
+  });
+ }
+ return {modes,colors,shapes,rounds,clockText,clockKey};
+}
+function gameApp(){
+ 'use strict';
+ const e=createEngine(),mode=new URLSearchParams(location.search).get('mode')||'clock';
+ const key=Object.prototype.hasOwnProperty.call(e.modes,mode)?mode:'clock',config=e.modes[key];
+ const $=id=>document.getElementById(id);
+ const start=$('start'),play=$('play'),result=$('result'),choices=$('choices'),feedback=$('feedback'),hint=$('hint'),next=$('next');
+ let level=0,rounds=[],idx=0,step=0,score=0,errors=0,hints=0,miss=false,help=false,done=false,finished=false,record=null,started=0;
+ document.title=config.title+'｜にじフラ チャレンジ';
+ $('title').textContent=config.icon+' '+config.title;
+ $('intro').textContent=config.lead;
+ $('goal').textContent='ねらい：'+config.aim;
+ config.levels.forEach((text,i)=>{const b=document.createElement('button');b.type='button';b.className='level';b.textContent=['やさしい','ふつう','チャレンジ'][i]+'：'+text;b.setAttribute('aria-pressed',String(i===0));b.onclick=()=>{level=i;[...$('levels').children].forEach((x,j)=>x.setAttribute('aria-pressed',String(i===j)))};$('levels').append(b)});
+ try{const k='nijifla_recent_v24';const old=JSON.parse(localStorage.getItem(k)||'[]');localStorage.setItem(k,JSON.stringify([config.id,...(Array.isArray(old)?old:[]).filter(x=>x!==config.id)].slice(0,8)))}catch{}
+ const svgNS='http://www.w3.org/2000/svg';
+ function svgEl(tag,attrs={},text){const n=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));if(text!==undefined)n.textContent=text;return n}
+ function clock(t){
+  const svg=svgEl('svg',{viewBox:'0 0 300 300',role:'img','aria-label':'アナログ時計。短い針は青、長い針は赤です。時刻を選んでください。',class:'clock'});
+  svg.append(svgEl('circle',{cx:150,cy:150,r:142,fill:'#fff',stroke:'#cbd5e1','stroke-width':5}));
+  for(let i=0;i<60;i++){const a=i*Math.PI/30,x1=150+Math.sin(a)*(i%5===0?123:130),y1=150-Math.cos(a)*(i%5===0?123:130),x2=150+Math.sin(a)*136,y2=150-Math.cos(a)*136;svg.append(svgEl('line',{x1,y1,x2,y2,stroke:'#475569','stroke-width':i%5===0?3:1.2}))}
+  for(let n=1;n<=12;n++){const a=n*Math.PI/6;svg.append(svgEl('text',{x:150+Math.sin(a)*104,y:150-Math.cos(a)*104,'text-anchor':'middle','dominant-baseline':'central','font-size':23,'font-weight':800,fill:'#1e293b'},n))}
+  [[(t.h%12+t.m/60)*Math.PI/6,65,'#2563eb',10],[t.m*Math.PI/30,103,'#dc2626',6]].forEach(([a,l,c,w])=>svg.append(svgEl('line',{x1:150,y1:150,x2:150+Math.sin(a)*l,y2:150-Math.cos(a)*l,stroke:c,'stroke-width':w,'stroke-linecap':'round'})));
+  svg.append(svgEl('circle',{cx:150,cy:150,r:7,fill:'#1e293b'}));return svg;
+ }
+ function shapeCard(x){const wrap=document.createElement('span');wrap.className='shape-card';const color=e.colors[x.c],svg=svgEl('svg',{viewBox:'0 0 100 100','aria-hidden':'true',class:'shape'});const common={fill:color.fill,stroke:'#334155','stroke-width':2};
+  const shapes=[()=>svgEl('circle',{...common,cx:50,cy:50,r:36}),()=>svgEl('polygon',{...common,points:'50,9 91,85 9,85'}),()=>svgEl('rect',{...common,x:15,y:15,width:70,height:70,rx:4}),()=>svgEl('polygon',{...common,points:'50,5 64,35 97,39 73,62 79,96 50,79 21,96 27,62 3,39 36,35'})];
+  svg.append(shapes[x.s]());const label=document.createElement('span');label.textContent=color.name+'・'+e.shapes[x.s];wrap.append(svg,label);return wrap;
+ }
+ function setFeedback(text,tone=''){feedback.textContent=text;feedback.dataset.tone=tone}
+ function button(label,action,visual){const b=document.createElement('button');b.type='button';b.className='answer';if(visual)b.append(visual);else b.textContent=label;b.setAttribute('aria-label',label);b.onclick=()=>action(b);choices.append(b);return b}
+ function showRound(){
+  const q=rounds[idx];done=false;step=0;miss=false;help=false;hint.hidden=true;next.hidden=true;$('hintBtn').disabled=false;$('hintBtn').hidden=false;
+  $('progress').textContent=(idx+1)+' / '+rounds.length;$('progressBar').value=idx;$('score').textContent=score+' 問';$('visual').replaceChildren();choices.replaceChildren();choices.className='choices';setFeedback('ゆっくり考えてね。');
+  if(key==='clock'){
+   $('question').textContent='いま、何時何分？';$('visual').append(clock(q.t));q.options.forEach(t=>button(e.clockText(t),b=>answer(e.clockKey(t),b)));
+  }else if(key==='switch'){
+   $('question').textContent='ルール：'+(q.rule==='color'?'同じ色':'同じ形');const sample=document.createElement('div');sample.className='sample';const label=document.createElement('strong');label.textContent='見本';sample.append(label,shapeCard(q.sample));$('visual').append(sample);q.options.forEach(x=>button(e.colors[x.c].name+'・'+e.shapes[x.s],b=>answer(x.key,b),shapeCard(x)));
+  }else{
+   $('question').textContent=q.title+'：最初から順番に';const list=document.createElement('ol');list.id='steps';list.className='steps';list.setAttribute('aria-label','えらんだ順番');$('visual').append(list);updateSteps();choices.classList.add('single');q.options.forEach(s=>button(s,b=>answer(s,b)));
+  }
+  $('question').focus();
+ }
+ function updateSteps(){const list=$('steps');if(!list)return;list.replaceChildren();const q=rounds[idx];q.steps.forEach((s,i)=>{const li=document.createElement('li');li.textContent=i<step?s:'？';if(i===step)li.className='current';list.append(li)})}
+ function answer(value,b){
+  if(done||b.disabled)return;const q=rounds[idx],expected=key==='sequence'?q.steps[step]:q.answer;
+  if(value!==expected){errors++;miss=true;setFeedback('おしい！ もう一度よく見てみよう。','retry');b.classList.add('retry');return}
+  b.disabled=true;b.classList.add('correct');b.classList.remove('retry');hint.hidden=true;
+  if(key==='sequence'){step++;updateSteps();if(step<q.steps.length){setFeedback('いいね！ つぎは何をする？','ok');const available=[...choices.children].find(x=>!x.disabled);available?.focus();return}}
+  done=true;if(!miss&&!help)score++;$('score').textContent=score+' 問';$('progressBar').value=idx+1;[...choices.children].forEach(x=>x.disabled=true);$('hintBtn').disabled=true;
+  setFeedback(key==='clock'?'そうだね！ '+e.clockText(q.t)+'です。':'できたね！','ok');next.textContent=idx===rounds.length-1?'けっかを見る':'つぎの問題';next.hidden=false;next.focus();
+ }
+ $('hintBtn').onclick=()=>{if(done||finished)return;if(!help){hints++;help=true}const q=rounds[idx];hint.textContent=key==='clock'?'短い青い針は '+q.t.h+'時のあたり。長い赤い針は '+q.t.m+'分を指しているよ。':key==='switch'?'見本と同じ'+(q.rule==='color'?'色（'+e.colors[q.sample.c].name+'）':'形（'+e.shapes[q.sample.s]+'）')+'をえらぼう。':'つぎは「'+q.steps[step]+'」だよ。';hint.hidden=false;};
+ function launch(){rounds=e.rounds(key,level);idx=0;score=0;errors=0;hints=0;finished=false;record=null;started=Date.now();$('recordStatus').textContent='';start.hidden=true;result.hidden=true;play.hidden=false;$('progressBar').max=rounds.length;showRound()}
+ function finish(){
+  if(finished)return;finished=true;play.hidden=true;result.hidden=false;$('finalScore').textContent=score+'/'+rounds.length;$('finalHints').textContent=String(hints);$('finalErrors').textContent=String(errors);$('finalLevel').textContent=config.levels[level];$('reportBtn').disabled=true;
+  const detail=config.levels[level]+'：全'+rounds.length+'問完了。ヒントなし・最初の選択で正解 '+score+'問。ヒント使用 '+hints+'問。選び直し '+errors+'回。';
+  try{if(window.NIJI_RESULT){record=window.NIJI_RESULT.save({title:config.title,category:config.category,score:score+'/'+rounds.length,detail,success:true,type:'game',source:'challenge_daily_v26.html?mode='+key,extra:{game:config.id,difficulty:level+1,totalQuestions:rounds.length,unassistedFirstTry:score,hintQuestions:hints,retryCount:errors,finished:true,elapsedSeconds:Math.round((Date.now()-started)/1000)}});$('recordStatus').textContent='結果を端末に記録しました。';$('reportBtn').disabled=!record}else $('recordStatus').textContent='結果の保存機能を読み込めませんでした。'}catch{$('recordStatus').textContent='結果を保存できませんでした。'}
+  $('resultTitle').focus();
+ }
+ next.onclick=()=>{if(!done||finished)return;if(idx===rounds.length-1)finish();else{idx++;showRound()}};
+ $('startBtn').onclick=launch;$('retryBtn').onclick=launch;$('levelBtn').onclick=()=>{result.hidden=true;start.hidden=false;$('startBtn').focus()};
+ $('reportBtn').onclick=()=>{if(record&&window.NIJI_RESULT)location.href=window.NIJI_RESULT.reportUrl(record)};
+}
+gameApp();
+</script>
+<script src="assets/layout_v25.js"></script>
+<script src="assets/accessibility.js"></script>
+</body>
+</html>
