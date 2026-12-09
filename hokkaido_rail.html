@@ -13,7 +13,7 @@
 </style>
 </head>
 <body>
-<header class="top"><div class="nav"><a href="index.html">← TOP</a><span class="brand">にじフラ ワールド　｜　北海道鉄道開拓史</span><a class="niji-record-link" href="records.html">記録</a><span class="pill">2026 / 第3版</span></div></header>
+<header class="top"><div class="nav"><a href="index.html">← TOP</a><span class="brand">にじフラ ワールド　｜　北海道鉄道開拓史</span><a class="niji-record-link" href="records.html">記録</a><span class="pill">2026 / 第4版</span></div></header>
 <main class="wrap">
 <section class="hero"><div><div class="eyebrow">HOKKAIDO RAILWAY BUILDER</div><h1>北海道鉄道開拓史</h1><p>駅から駅へ。北海道の現役鉄道と昔の鉄道を、地図の上でつくろう。</p></div><div class="stats"><div class="stat"><small>完成した区間</small><strong id="completed">0</strong></div><div class="stat"><small>建設した地点</small><strong id="built">0</strong></div><div class="stat"><small>全体完成率</small><strong id="overall">0%</strong></div></div></section>
 <div class="overall"><progress id="overallBar" max="100" value="0" aria-label="収録範囲の全体完成率"></progress><span id="summaryHint"></span></div>
@@ -38,7 +38,7 @@
 <div class="actions"><button id="hintBtn" class="secondary">💡 ヒント</button><button id="focusPoint" class="secondary">次の地点へ移動</button><button id="undoBtn">1地点戻す</button><button id="trainBtn" class="primary">🚆 列車を走らせる</button></div>
 <p class="mobile-note">地図の点をタップするか、上の駅名ボタンを押して建設できます。</p>
 <details class="detail"><summary>路線・駅図鑑／資料</summary><p id="date"></p><p id="routeNote"></p><p><a id="routeSource" target="_blank" rel="noopener">路線情報の参照資料</a></p><ol class="stations" id="stations"></ol></details></section>
-<section class="panel record"><h2 class="heading">職員用・活動記録</h2><p>建設の累積進捗を既存の記録に保存し、A4評価へ進めます。ゲーム上の点数は診断や能力判定ではありません。</p><div class="actions"><button id="saveRecord" class="secondary">活動記録を保存</button><button id="reportBtn" disabled> A4評価へ</button></div></section>
+<section class="panel build-panel" id="operations"><h2 class="heading">車両・列車運行センター</h2><p class="small">建設済み区間で運転できます。年代参考モードは登録資料に基づく運用例に限定します。速度・時刻表はゲーム用の設定で、実際のダイヤではありません。</p><div class="actions"><label>運転モード <select id="opMode"><option value="free">自由運転（架空）</option><option value="reference">年代参考運転</option></select></label><label>運転年 <input id="opYear" type="number" min="1880" max="2026" value="2026" style="width:90px"></label><label>車両 <select id="opVehicle"></select></label></div><div id="vehicleInfo" class="mission"></div><div class="actions"><label>方向 <select id="opDirection"><option value="forward">起点→終点</option><option value="reverse">終点→起点</option></select></label><label>停車方式 <select id="opService"><option value="local">各地点停車</option><option value="skip">3地点ごと停車</option><option value="express">起終点のみ</option></select></label><label>出発時刻 <input id="opDeparture" type="time" value="09:00"></label><label>再生速度 <select id="opSpeed"><option value="1">標準</option><option value="2">2倍</option><option value="4">4倍</option></select></label></div><p id="opSummary" role="status"></p><div class="actions"><button id="opRun" class="primary">運行開始</button><button id="opPause">一時停止</button><button id="opStop">運行終了</button></div><div class="mission"><div><small>ゲーム内時刻</small><strong id="opClock">--:--</strong></div><div><small>運行状況</small><strong id="opStatus">待機中</strong></div></div><progress id="opProgress" max="100" value="0" aria-label="列車運行進捗"></progress><details open><summary>ゲーム内時刻表</summary><div id="opSchedule" style="max-height:270px;overflow:auto"></div></details><details><summary>歴代車両図鑑・出典（25形式・車両）</summary><div id="fleetCatalog"></div></details></section><section class="panel record"><h2 class="heading">職員用・活動記録</h2><p>建設の累積進捗を既存の記録に保存し、A4評価へ進めます。ゲーム上の点数は診断や能力判定ではありません。</p><div class="actions"><button id="saveRecord" class="secondary">活動記録を保存</button><button id="reportBtn" disabled> A4評価へ</button></div></section>
 <section class="panel notes"><h2>収録範囲と出典</h2><p id="coverageCounts"></p><p id="coverage"></p><p>位置・線形：<a href="https://naeboworks.com/haisen/" target="_blank" rel="noopener">北海道廃線路線図</a> © 2007-2026 苗穂工房（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）。ゲーム用に座標抽出・間引き・区間化・地点選択・分類を実施。旧線形や地点の位置は資料の精度に依存します。</p><p>路線・開廃情報：<a href="https://www.jrhokkaido.co.jp/corporate/company/com_02.html" target="_blank" rel="noopener">JR北海道 営業エリア（2026年4月1日）</a>、<a href="https://www.jrhokkaido.co.jp/corporate/region/current.html" target="_blank" rel="noopener">線区別のご利用状況</a>、<a href="https://wwwtb.mlit.go.jp/hokkaido/content/000340251.pdf" target="_blank" rel="noopener">北海道運輸局 運輸概況</a>、<a href="https://www.city.otaru.lg.jp/docs/2020111400153/" target="_blank" rel="noopener">小樽市 鉄道発祥の地</a>。2026年12月9日確認。</p><p>都市鉄道の駅座標：<a href="https://github.com/ny-a/ekidata/blob/main/csvs/station.csv" target="_blank" rel="noopener">駅データ.jp由来CSV</a>。年代別資料は鉄道史の出来事欄を参照。</p><p>未収録：現役海峡線の全区間、歴代の市電廃線、KML取得範囲外の軌道、正確な年代別営業網・全駅の開廃日。札幌地下鉄・札幌市電・函館市電の現役区間は追加済み。収録区間の完成率であり、北海道全鉄道の網羅率ではありません。</p></section>
 </div>
 </div>
@@ -48,6 +48,7 @@
 <script src="assets/result_store.js"></script>
 <script src="assets/hokkaido_rail_data_v1.js?v=20261209-3"></script>
 <script src="assets/hokkaido_rail_timeline_v3.js?v=20261209-3"></script>
+<script src="assets/hokkaido_rail_fleet_v4.js?v=20261209-4"></script>
 <script>
 (function app(){
 "use strict";
@@ -206,6 +207,7 @@ function renderDetail(){
  }
  else out.append(make("div","complete","🚆 おめでとう！ この区間を建設しました。"));
  $("hintBtn").disabled=complete;$("focusPoint").disabled=complete;$("undoBtn").disabled=n===0;$("trainBtn").disabled=n<2;
+ updateOperations();
  const stations=$("stations");stations.replaceChildren();
  // The full ordered answer list is deliberately hidden in challenge mode until completion.
  if(level==="easy"||complete){for(const [i,p] of cp.entries()){const li=make("li",i<n?"built":"",p.name);stations.append(li)}}else stations.append(make("li","","チャレンジ中は順番を非表示にしています。"));
@@ -216,11 +218,46 @@ function select(r){
 function choose(i){
  if(!route)return;const n=num(route),cp=route.checkpoints;if(n===cp.length)return;
  if(i!==n){store.attempts++;save();announce("おしい！ 次の地点をもう一度考えてみよう。","retry");return}
- store.progress[route.id]=n+1;showHint=false;save();summary();drawCatalog();renderDetail();drawMap();
- if(n+1===cp.length){announce("路線完成！ 列車を走らせてみよう。","ok");if(n>0)runTrain()}
+ stopTrain();store.progress[route.id]=n+1;showHint=false;save();summary();drawCatalog();renderDetail();drawMap();
+ if(n+1===cp.length){announce("路線完成！ 列車を走らせてみよう。","ok");if(n>0&&opPlan)startOperation()}
  else{announce("建設成功！ "+cp[i].name+" に到着。","ok");const p=localPoint(cp[n+1].coord);if(p[0]<40||p[0]>W-40||p[1]<40||p[1]>H-40){center=cp[n+1].coord.slice();drawMap()}}
 }
-function stopTrain(){trainToken++;if(trainFrame)cancelAnimationFrame(trainFrame);trainFrame=0;trainLayer.replaceChildren();$("trainBtn").textContent="🚆 列車を走らせる"}
+const fleetEngine=window.HOKKAIDO_RAIL_FLEET;
+let operation=null,opPlan=null,opPaused=false,opElapsed=0,opLast=0;
+function opOptions(){return {mode:$("opMode").value,year:Math.max(1880,Math.min(2026,Math.floor(Number($("opYear").value)||2026))),segments:timeline.segments,direction:$("opDirection").value,service:$("opService").value,departure:$("opDeparture").value}}
+function renderVehicle(v){const out=$("vehicleInfo");out.replaceChildren();if(!v)return;const left=make("div"),right=make("div");left.append(make("small","","選択車両"),make("strong","",v.name));left.style.borderLeft="6px solid "+v.color;right.append(make("small","","収録年代・説明"),make("p","small",v.period),make("p","small",v.desc));out.append(left,right)}
+function updateOperations(){
+ if(!fleetEngine||!route){$("opRun").disabled=true;return}
+ const opts=opOptions(),sel=$("opVehicle"),prev=sel.value;sel.replaceChildren();
+ const candidates=fleetEngine.candidates(route,opts.mode,opts.year);
+ for(const v of candidates){const o=make("option","",v.name);o.value=v.id;sel.append(o)}
+ if(candidates.some(v=>v.id===prev))sel.value=prev;
+ $("opYear").disabled=opts.mode==="free";renderOperationPlan();
+}
+function renderOperationPlan(){
+ if(!fleetEngine||!route)return;
+ const v=fleetEngine.byId.get($("opVehicle").value);renderVehicle(v);
+ opPlan=v?fleetEngine.plan(route,num(route),v,opOptions()):null;
+ $("opRun").disabled=!opPlan;$("opPause").disabled=true;$("opStop").disabled=true;
+ $("opClock").textContent="--:--";$("opStatus").textContent="待機中";$("opProgress").value=0;
+ const out=$("opSchedule");out.replaceChildren();
+ if(!opPlan){$("opSummary").textContent="この条件で運行できる建設済み区間がありません。2地点以上を建設するか、車両・年代を変更してください。";return}
+ const p=opPlan;$("opSummary").textContent=p.schedule[0].name+" → "+p.schedule.at(-1).name+" ｜ 概略 "+p.length.toFixed(1)+" km ｜ "+p.schedule.length+" 停車地点 ｜ ゲーム所要 "+Math.round(p.totalMinutes)+" 分";
+ const table=make("table");table.style.width="100%";const head=make("tr");for(const h of ["地点","到着","出発"])head.append(make("th","",h));table.append(head);
+ for(const st of p.schedule){const tr=make("tr");for(const x of [st.name,fleetEngine.timeText(p.startMinute+st.arrive),fleetEngine.timeText(p.startMinute+st.depart)]){const td=make("td","",x);td.style.padding="5px";tr.append(td)}table.append(tr)}out.append(table)
+}
+function drawOperation(){if(!operation||!fleetEngine)return;const p=operation,s=fleetEngine.sample(p,opElapsed),xy=localPoint(s.coord);trainLayer.replaceChildren(el("circle",{cx:xy[0],cy:xy[1],r:15,fill:p.vehicle.color,stroke:"#fff","stroke-width":2}),el("text",{x:xy[0],y:xy[1]+6,"font-size":20,"text-anchor":"middle"},"🚆"));$("opClock").textContent=fleetEngine.timeText(p.startMinute+opElapsed);$("opStatus").textContent=s.kind==="end"?"到着":s.kind==="stop"?"停車："+s.next:"走行中 → "+s.next;$("opProgress").value=s.progress*100}
+function stopOperation(){operation=null;opPaused=false;opLast=0;$("opPause").textContent="一時停止";$("opPause").disabled=true;$("opStop").disabled=true;$("opRun").disabled=!opPlan}
+function startOperation(){if(!opPlan)return;stopTrain();operation=opPlan;opElapsed=0;opLast=0;opPaused=false;$("opRun").disabled=true;$("opPause").disabled=false;$("opStop").disabled=false;$("trainBtn").textContent="■ 運行を止める";const token=trainToken;
+ if(reduced){opElapsed=operation.totalMinutes;drawOperation();stopOperation();$("trainBtn").textContent="🚆 列車を走らせる";return}
+ function tick(now){if(token!==trainToken||!operation)return;const delta=opLast?Math.min(100,now-opLast):0;opLast=now;if(!opPaused)opElapsed=Math.min(operation.totalMinutes,opElapsed+delta/1000*operation.totalMinutes/Math.max(12,Math.min(70,operation.totalMinutes/2))*Number($("opSpeed").value));drawOperation();if(opPaused)$("opStatus").textContent="一時停止中";if(opElapsed>=operation.totalMinutes){trainFrame=0;stopOperation();$("trainBtn").textContent="🚆 列車を走らせる";announce("列車が終点に到着しました。","ok");return}trainFrame=requestAnimationFrame(tick)}
+ trainFrame=requestAnimationFrame(tick)}
+function initOperations(){if(!fleetEngine){$("opSummary").textContent="車両データが読み込めませんでした。";$("opRun").disabled=true;return}
+ for(const v of fleetEngine.fleet){const d=make("div");d.style.cssText="padding:9px;border-bottom:1px solid #d8e3ec;border-left:5px solid "+v.color;d.append(make("strong","",v.name+" ｜ "+v.kind),make("p","small",v.period+"。"+v.desc));for(const [i,url] of v.sources.entries()){const l=make("a","","資料"+(i+1)+" ");l.href=url;l.target="_blank";l.rel="noopener";d.append(l)}$("fleetCatalog").append(d)}
+ for(const id of ["opMode","opYear","opVehicle","opDirection","opService","opDeparture"]){$(id).onchange=()=>{stopTrain();if(id==="opMode"||id==="opYear")updateOperations();else renderOperationPlan()}}
+ $("opRun").onclick=startOperation;$("opStop").onclick=()=>{stopTrain();$("opStatus").textContent="運行終了"};$("opPause").onclick=()=>{if(!operation)return;opPaused=!opPaused;$("opPause").textContent=opPaused?"再開":"一時停止"};
+}
+function stopTrain(){stopOperation();trainToken++;if(trainFrame)cancelAnimationFrame(trainFrame);trainFrame=0;trainLayer.replaceChildren();$("trainBtn").textContent="🚆 列車を走らせる"}
 function runTrain(){
  if(!route||num(route)<2)return;stopTrain();const r=route,path=r.path.slice(0,r.checkpoints[num(r)-1].at+1);if(path.length<2)return;
  const distances=[0];for(let i=1;i<path.length;i++){const a=project(path[i],7),b=project(path[i-1],7);distances.push(distances.at(-1)+Math.hypot(a[0]-b[0],a[1]-b[1]))}
@@ -233,7 +270,7 @@ function runTrain(){
  }
  trainFrame=requestAnimationFrame(tick)
 }
-$("trainBtn").onclick=()=>trainFrame?stopTrain():runTrain();
+$("trainBtn").onclick=()=>{if(trainFrame){stopTrain();return}if(opPlan)startOperation();else runTrain()};
 $("hintBtn").onclick=()=>{if(!route||num(route)>=route.checkpoints.length)return;if(!showHint){store.hints++;save()}showHint=true;renderDetail();drawMap();announce("次の地点を金色の丸で表示したよ。","ok")};
 $("undoBtn").onclick=()=>{if(!route||!num(route))return;stopTrain();store.progress[route.id]=num(route)-1;showHint=false;save();summary();renderDetail();drawCatalog();drawMap();announce("ひとつ前の建設に戻しました。")};
 $("fit").onclick=()=>route&&fitRoute(route);$("overviewMap").onclick=()=>{center=[43.4,142.5];zoom=7;drawMap();updateZoom()};
@@ -259,7 +296,7 @@ $("historyYear").onchange=e=>setHistoryYear(e.target.value);
 $("historyPrev").onclick=()=>setHistoryYear(historyYear-10);
 $("historyNext").onclick=()=>setHistoryYear(historyYear+10);
 for(const y of [1880,1920,1950,1970,1987,2000,2026])$("historyPresets").append(btn(y+"年",()=>setHistoryYear(y),"secondary"));
-load();summary();select(routes[0]);refreshHistory();
+initOperations();load();summary();select(routes[0]);refreshHistory();
 })();
 </script>
 <script src="assets/accessibility.js"></script>
