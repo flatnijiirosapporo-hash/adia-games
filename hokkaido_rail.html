@@ -49,7 +49,7 @@
 <script src="assets/hokkaido_rail_data_v1.js?v=20261209-3"></script>
 <script src="assets/hokkaido_rail_timeline_v3.js?v=20261209-3"></script>
 <script src="assets/hokkaido_rail_fleet_v4.js?v=20261209-10"></script>
-<script src="assets/hokkaido_rail_arcade_v15.js?v=20261209-15"></script>
+<script src="assets/hokkaido_rail_arcade_v17.js?v=20261209-17"></script>
 <script>
 (function app(){
 "use strict";
@@ -301,7 +301,7 @@ $("historyPrev").onclick=()=>setHistoryYear(historyYear-10);
 $("historyNext").onclick=()=>setHistoryYear(historyYear+10);
 for(const y of [1880,1920,1950,1970,1987,2000,2026])$("historyPresets").append(btn(y+"年",()=>setHistoryYear(y),"secondary"));
 initOperations();load();summary();select(routes[0]);refreshHistory();
-arcade=window.HOKKAIDO_ARCADE?.mount("history",{slot:()=>slot,values:()=>{const t=total();return {points:t.done,complete:t.complete}}});
+arcade=window.HOKKAIDO_ARCADE?.mount("history",{slot:()=>slot,values:()=>{const t=total();return {points:t.done,complete:t.complete,hints:store.hints}}});
 })();
 </script>
 <script src="assets/hokkaido_rail_studio_v12.js?v=20261209-12"></script><script src="assets/accessibility.js"></script>
