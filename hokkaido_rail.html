@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>北海道鉄道開拓史｜にじフラ チャレンジ</title>
+<link rel="icon" href="nijifla_icon.png">
+<style>
+:root{--navy:#14283e;--ink:#24384d;--green:#008b62;--paper:#f5f8fb;--line:#d8e3ec;--muted:#63788c;--orange:#d97706}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font-family:system-ui,"Yu Gothic","Hiragino Sans",sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}button,select,input{font:inherit}button,select{min-height:42px;border:1px solid #b9c8d6;border-radius:10px;background:#fff;color:var(--ink);font-weight:750;padding:9px 12px;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.5;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,.station:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}a{color:#1a5a99}button.primary{background:#007c59;border-color:#007c59;color:#fff}button.secondary{background:#eff5fa}.top{background:var(--navy);color:white;padding:11px 20px;position:sticky;top:0;z-index:20}.nav{max-width:1600px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.nav a{color:white;font-weight:850;text-decoration:none}.brand{font-size:17px;letter-spacing:.02em;font-weight:900;flex:1;text-align:center}.pill{font-size:12px;background:#28415a;padding:4px 10px;border-radius:99px}.wrap{max-width:1660px;padding:20px;margin:auto}.eyebrow{font-size:12px;font-weight:900;color:var(--green);letter-spacing:.13em}.hero{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 16px}.hero h1{font-size:clamp(26px,4vw,44px);line-height:1.15;margin:5px 0 8px;color:#17364b}.hero p{margin:0;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;min-width:min(100%,360px)}.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:11px 13px;min-width:0}.stat small{display:block;font-size:11px;color:var(--muted);font-weight:800}.stat strong{display:block;font-size:clamp(16px,2vw,23px);color:#006f50;white-space:nowrap}.overall{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin:0 0 12px}progress{accent-color:var(--green);height:10px;flex:1;min-width:60px}progress::-webkit-progress-bar{border-radius:10px;background:#e5edf3}progress::-webkit-progress-value{border-radius:10px;background:var(--green)}.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 13px;background:white;border:1px solid var(--line);border-radius:13px;margin-bottom:14px}.toolbar label{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800}.toolbar select{min-height:36px}.save-state{font-size:12px;color:var(--muted);margin-left:auto}.layout{display:grid;grid-template-columns:265px minmax(0,1fr);gap:14px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 18px #17364b09;overflow:hidden}.catalog{padding:14px;position:sticky;top:70px}.heading{font-weight:900;color:#17364b;font-size:18px;margin:0 0 9px}.controls{display:grid;gap:8px}.controls select,.controls input{width:100%}.search{display:flex;gap:5px}.search input{border:1px solid #b9c8d6;border-radius:10px;padding:8px;min-width:0}.search button{padding:5px 9px;font-size:12px}.year-wrap{font-size:12px;font-weight:800;background:#f0f5f8;padding:8px;border-radius:8px}.year-wrap input{width:100%;accent-color:var(--green)}.list-count{font-size:12px;color:var(--muted);margin:10px 0 6px}.routes{max-height:66vh;overflow:auto;display:grid;gap:6px;scrollbar-width:thin}.route{display:grid;text-align:left;padding:10px;border-radius:10px;gap:4px;background:#fff;border-color:#e1e8ee;min-height:78px}.route.selected{border:2px solid #008b62;background:#effaf5;padding:9px}.route-title{font-size:14px;line-height:1.3;font-weight:850;overflow-wrap:anywhere}.route-info,.route-progress{font-size:11px;color:var(--muted);font-weight:650}.route-progress{text-align:right}.mini-bar{height:4px;background:#e1e8ed;border-radius:10px;overflow:hidden}.mini-bar i{display:block;height:100%;background:#008b62}.game-area{display:grid;gap:14px;min-width:0}.map-panel{position:relative}.map-head{padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.map-head .heading{margin:0}.map-tools{display:flex;gap:5px;flex-wrap:wrap}.map-tools button{min-height:36px;padding:6px 10px;font-size:13px}.map-tools button.zoom{font-size:18px;min-width:42px}.map-shell{position:relative;background:#d8edf6;overflow:hidden}.map-shell svg{width:100%;aspect-ratio:1000/650;display:block;touch-action:none;cursor:grab}.map-shell svg:active{cursor:grabbing}.station{cursor:pointer}.station:hover circle:nth-child(2){stroke:#d97706;stroke-width:4}.map-legend{position:absolute;left:10px;top:10px;background:#ffffffec;border:1px solid #d6e1e9;border-radius:9px;padding:8px;font-size:11px;line-height:1.65;pointer-events:none;box-shadow:0 3px 8px #0001}.key{display:inline-block;width:16px;height:3px;border-radius:3px;margin-right:4px;vertical-align:middle}.map-info{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 12px;font-size:11px;color:var(--muted)}.pan{display:flex;gap:5px}.pan button{font-size:13px;padding:4px 9px;min-height:34px}.build-panel{padding:16px}.build-top{display:flex;justify-content:space-between;align-items:start;gap:10px;flex-wrap:wrap}.route-name{font-size:clamp(18px,3vw,26px);margin:3px 0 4px;color:#17364b;line-height:1.25}.route-type{font-size:12px;font-weight:850}.route-meter{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:800;margin:10px 0}.mission{display:grid;grid-template-columns:1fr 1.2fr;gap:8px;margin:10px 0}.mission>div{padding:12px;border-radius:12px;background:#f0f5fa;min-width:0}.mission>div:last-child{background:#e9f7ee}.mission small{display:block;color:var(--muted);font-size:11px;font-weight:800}.mission strong{display:block;font-size:clamp(16px,2.5vw,21px);overflow-wrap:anywhere}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.choice{font-size:clamp(16px,2vw,20px);min-height:59px;background:#f8fbff;border:2px solid #c6d8e8;overflow-wrap:anywhere}.choice:hover{background:#edf6ff}.choice.hinted{border-color:#f59e0b;background:#fff3d2}.feedback{padding:10px 12px;margin:10px 0 0;border-radius:9px;background:#f0f5f8;font-size:14px;font-weight:750;min-height:40px}.feedback[data-tone=ok]{background:#e8f7ed;color:#12633f}.feedback[data-tone=retry]{background:#fff3df;color:#92400e}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.actions button{font-size:13px}.detail{border-top:1px solid var(--line);padding-top:10px;margin-top:12px;font-size:13px;color:var(--muted)}summary{font-weight:850;color:var(--ink);cursor:pointer;padding:6px 0}.stations{display:flex;flex-wrap:wrap;gap:5px;list-style:none;padding:0;counter-reset:station}.stations li{counter-increment:station;background:#f0f4f7;padding:4px 9px;border-radius:8px;font-size:12px}.stations li:before{content:counter(station) ". ";color:#64748b}.stations li.built{background:#dff5e7;color:#086041}.complete{grid-column:1/-1;background:#e6f8eb;border:1px solid #9fdbb5;padding:18px;border-radius:12px;text-align:center;font-weight:900;color:#086041}.notes{padding:14px 16px;font-size:12px;color:var(--muted)}.notes h2{font-size:16px;margin:0 0 5px;color:var(--ink)}.notes p{margin:5px 0}.empty{padding:14px;font-size:13px;color:var(--muted)}.mobile-note{display:none}.record{padding:14px 16px}.record .heading{margin:0}.record p{font-size:12px;color:var(--muted);margin:5px 0}footer{text-align:center;font-size:12px;color:var(--muted);padding:18px}.fatal{padding:25px;background:#fff;border:2px solid #dc2626}.niji-record-link{font-size:13px}
+@media(max-width:900px){.layout{grid-template-columns:220px minmax(0,1fr)}.wrap{padding:12px}.catalog{padding:10px}.map-head{padding:10px}.map-legend{font-size:9px;padding:5px}.map-tools button{font-size:12px}}
+@media(max-width:680px){.layout{display:flex;flex-direction:column}.catalog,.game-area{width:100%;position:static}.routes{max-height:230px;grid-template-columns:repeat(2,minmax(0,1fr))}.route-title{font-size:12px}.hero h1{font-size:28px}.hero p{font-size:13px}.stats{width:100%;min-width:0}.stat{padding:8px}.stat strong{font-size:17px}.toolbar{gap:6px}.toolbar label{font-size:12px}.save-state{margin-left:0;width:100%}.map-shell svg{min-height:260px;aspect-ratio:1000/650}.map-legend{top:4px;left:4px;font-size:9px}.map-info{font-size:10px}.brand{font-size:13px}.top{padding:8px 12px}.mission{grid-template-columns:1fr 1fr}.build-panel{padding:12px}.mobile-note{display:block;font-size:11px;color:var(--muted);margin:6px 0 0}.overall{flex-wrap:wrap}.route{min-height:72px}.choices{gap:6px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="nav"><a href="index.html">← TOP</a><span class="brand">にじフラ ワールド　｜　北海道鉄道開拓史</span><a class="niji-record-link" href="records.html">記録</a><span class="pill">2026 / 第1版</span></div></header>
+<main class="wrap">
+<section class="hero"><div><div class="eyebrow">HOKKAIDO RAILWAY BUILDER</div><h1>北海道鉄道開拓史</h1><p>駅から駅へ。北海道の現役鉄道と昔の鉄道を、地図の上でつくろう。</p></div><div class="stats"><div class="stat"><small>完成した区間</small><strong id="completed">0</strong></div><div class="stat"><small>建設した地点</small><strong id="built">0</strong></div><div class="stat"><small>全体完成率</small><strong id="overall">0%</strong></div></div></section>
+<div class="overall"><progress id="overallBar" max="100" value="0" aria-label="収録範囲の全体完成率"></progress><span id="summaryHint"></span></div>
+<div id="fatal" class="fatal" hidden>鉄道データの読み込みに失敗しました。再読み込みするか、TOPへ戻ってください。</div>
+<div id="workspace">
+<div class="toolbar"><label>セーブ <select id="slot"><option value="1">セーブ 1</option><option value="2">セーブ 2</option><option value="3">セーブ 3</option></select></label><label>難易度 <select id="level"><option value="easy">ガイドあり</option><option value="challenge">チャレンジ</option></select></label><button type="button" id="resetSlot">セーブ初期化</button><span class="save-state" id="saveState">端末内に保存</span></div>
+<div class="layout">
+<aside class="panel catalog">
+<h2 class="heading">路線図鑑・建設リスト</h2>
+<div class="controls"><label><select id="filter" aria-label="路線の種類"><option value="all">すべての建設区間</option><option value="current">2026年 現役</option><option value="historic">歴史・廃線・未成線</option><option value="closed">廃止日確認済み</option><option value="dated">年代別（廃止・記念日）</option><option value="reference">旧線・関連（年月未確認）</option><option value="unbuilt">未成線</option><option value="milestone">鉄道史の記念区間</option></select></label><div id="yearWrap" class="year-wrap" hidden><label for="year" id="yearValue">2026年まで</label><input id="year" type="range" min="1880" max="2026" value="2026"><span>確認済みの廃止日・記念日で絞り込み（当時の営業網ではありません）</span></div><div class="search"><input id="search" type="search" placeholder="路線・駅を検索" aria-label="路線・駅を検索"><button type="button" id="clearSearch">消去</button></div></div>
+<div class="list-count" id="listCount"></div><div class="routes" id="routes" aria-label="建設区間"></div>
+</aside>
+<div class="game-area">
+<section class="panel map-panel"><div class="map-head"><h2 class="heading">北海道 建設マップ</h2><div class="map-tools"><button id="overviewMap" type="button">全道</button><button id="fit" type="button">選択路線</button><button id="zoomMinus" type="button" class="zoom" aria-label="縮小">−</button><button id="zoomPlus" type="button" class="zoom" aria-label="拡大">＋</button></div></div>
+<div class="map-shell"><svg id="map" viewBox="0 0 1000 650" aria-label="北海道地図。駅を選んで線路を建設できます。"><rect width="1000" height="650" fill="#dceef6"/><g id="tiles"></g><g id="network"></g><g id="markers"></g><g id="trainLayer" pointer-events="none"></g></svg><div class="map-legend"><span class="key" style="background:#008b62"></span>現役 建設済<br><span class="key" style="background:#d97706"></span>廃止 建設済<br><span class="key" style="background:#64748b"></span>旧線・関連<br><span class="key" style="background:#8b5cf6"></span>未成線</div></div>
+<div class="map-info"><span id="zoomText">地図レベル 7</span><div class="pan"><button id="panW" aria-label="西へ移動">←</button><button id="panN" aria-label="北へ移動">↑</button><button id="panS" aria-label="南へ移動">↓</button><button id="panE" aria-label="東へ移動">→</button></div><a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル（淡色地図）</a></div>
+</section>
+<section class="panel build-panel"><div class="build-top"><div><span id="routeType" class="route-type"></span><h2 id="routeName" class="route-name" tabindex="-1">路線を選択</h2></div><div id="routeCount"></div></div>
+<div class="route-meter"><progress id="routeBar" value="0" max="100" aria-label="選択区間の完成度"></progress></div>
+<div class="mission"><div><small>建設済みの最後の地点</small><strong id="lastStation"></strong></div><div><small>建設ミッション</small><strong id="target"></strong></div></div>
+<div id="choices" class="choices" aria-label="次の建設地点を選択"></div><p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+<div class="actions"><button id="hintBtn" class="secondary">💡 ヒント</button><button id="focusPoint" class="secondary">次の地点へ移動</button><button id="undoBtn">1地点戻す</button><button id="trainBtn" class="primary">🚆 列車を走らせる</button></div>
+<p class="mobile-note">地図の点をタップするか、上の駅名ボタンを押して建設できます。</p>
+<details class="detail"><summary>路線・駅図鑑／資料</summary><p id="date"></p><p id="routeNote"></p><p><a id="routeSource" target="_blank" rel="noopener">路線情報の参照資料</a></p><ol class="stations" id="stations"></ol></details></section>
+<section class="panel record"><h2 class="heading">職員用・活動記録</h2><p>建設の累積進捗を既存の記録に保存し、A4評価へ進めます。ゲーム上の点数は診断や能力判定ではありません。</p><div class="actions"><button id="saveRecord" class="secondary">活動記録を保存</button><button id="reportBtn" disabled> A4評価へ</button></div></section>
+<section class="panel notes"><h2>収録範囲と出典</h2><p id="coverageCounts"></p><p id="coverage"></p><p>位置・線形：<a href="https://naeboworks.com/haisen/" target="_blank" rel="noopener">北海道廃線路線図</a> © 2007-2026 苗穂工房（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）。ゲーム用に座標抽出・間引き・区間化・地点選択・分類を実施。旧線形や地点の位置は資料の精度に依存します。</p><p>路線・開廃情報：<a href="https://www.jrhokkaido.co.jp/corporate/company/com_02.html" target="_blank" rel="noopener">JR北海道 営業エリア（2026年4月1日）</a>、<a href="https://www.jrhokkaido.co.jp/corporate/region/current.html" target="_blank" rel="noopener">線区別のご利用状況</a>、<a href="https://wwwtb.mlit.go.jp/hokkaido/content/000340251.pdf" target="_blank" rel="noopener">北海道運輸局 運輸概況</a>、<a href="https://www.city.otaru.lg.jp/docs/2020111400153/" target="_blank" rel="noopener">小樽市 鉄道発祥の地</a>。2026年12月9日確認。</p><p>未収録：現役海峡線の全区間、札幌・函館の市電、札幌市営地下鉄、KML取得範囲外の軌道、正確な年代別営業網・全駅の開廃日。収録区間の完成率であり、北海道全鉄道の網羅率ではありません。</p></section>
+</div>
+</div>
+</div>
+</main>
+<footer>にじいろクラス フラット札幌　｜　北海道鉄道開拓史</footer>
+<script src="assets/result_store.js"></script>
+<script src="assets/hokkaido_rail_data_v1.js?v=20261209"></script>
+<script>
+(function app(){
+"use strict";
+const data=window.HOKKAIDO_RAIL_DATA;
+const $=id=>document.getElementById(id);
+if(!data?.routes?.length){$("fatal").hidden=false;$("workspace").hidden=true;return}
+const routes=data.routes, byId=new Map(routes.map(r=>[r.id,r])), kinds={current:"現役",closed:"廃止日確認済",reference:"旧線・関連（未確認）",unbuilt:"未成線",milestone:"歴史記念"};
+const colors={current:"#008b62",closed:"#d97706",reference:"#64748b",unbuilt:"#8b5cf6",milestone:"#c2410c"};
+const sourceBase="https://naeboworks.com/haisen/";
+const NS="http://www.w3.org/2000/svg",W=1000,H=650;
+const storageKey="nijifla_hokkaido_rail_v1_";
+let slot=1,store={progress:{},attempts:0,hints:0},route=null,filter="all",year=2026,search="",level="easy",showHint=false,zoom=7,center=[43.4,142.5],drag=null,ignoreClick=false,trainFrame=0,trainToken=0,record=null,started=Date.now();
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const svg=$("map"),tiles=$("tiles"),network=$("network"),markers=$("markers"),trainLayer=$("trainLayer");
+function el(tag,attrs={},text){const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(text!=null)n.textContent=text;return n}
+function make(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+function btn(text,fn,cls=""){const b=make("button",cls,text);b.type="button";b.addEventListener("click",fn);return b}
+function announce(text,tone=""){ $("feedback").textContent=text;$("feedback").dataset.tone=tone}
+function num(r){return Math.max(0,Math.min(r.checkpoints.length,Math.floor(Number(store.progress[r.id])||0)))}
+function ratio(r){return num(r)/r.checkpoints.length}
+function total(){const complete=routes.filter(r=>num(r)===r.checkpoints.length).length;const done=routes.reduce((s,r)=>s+num(r),0);const all=routes.reduce((s,r)=>s+r.checkpoints.length,0);return {complete,done,all}}
+function load(){
+ try{const s=JSON.parse(localStorage.getItem(storageKey+slot)||"null");store=s&&typeof s==="object"?{progress:s.progress&&typeof s.progress==="object"?s.progress:{},attempts:Math.max(0,Number(s.attempts)||0),hints:Math.max(0,Number(s.hints)||0)}:{progress:{},attempts:0,hints:0}}catch{store={progress:{},attempts:0,hints:0}}
+ for(const id of Object.keys(store.progress)){if(!byId.has(id))delete store.progress[id];else store.progress[id]=num(byId.get(id))}
+}
+function save(){try{localStorage.setItem(storageKey+slot,JSON.stringify(store));$("saveState").textContent="端末に自動保存済み"}catch{$("saveState").textContent="保存できません。画面を閉じる前に進捗を控えてください。"}}
+function percent(n,d){return d?Math.round(n/d*100):0}
+function status(r){return kinds[r.kind]||"参考"}
+function filterRoutes(){
+ const q=search.trim().toLowerCase();
+ return routes.filter(r=>{
+  const ok=filter==="all"||filter==="historic"&&r.kind!=="current"||filter==="dated"&&(r.kind==="closed"||r.kind==="milestone")||r.kind===filter;
+  const y=filter==="dated"?Number((r.closed||r.opened||"9999").slice(0,4))<=year:true;
+  return ok&&y&&(!q||[r.name,r.region,status(r),...r.checkpoints.map(p=>p.name)].join(" ").toLowerCase().includes(q))
+ });
+}
+function drawCatalog(){
+ const list=filterRoutes();$("listCount").textContent=list.length+" 建設区間";const out=$("routes");out.replaceChildren();
+ for(const r of list){
+  const b=btn("",()=>select(r),"route"+(r.id===route?.id?" selected":""));
+  b.setAttribute("aria-pressed",String(r.id===route?.id));
+  const h=make("span","route-title",r.name), info=make("span","route-info",status(r)+" ｜ "+r.checkpoints.length+" 地点"+(r.closed?" ｜ "+r.closed:"")),bar=make("span","mini-bar");bar.append(make("i"));bar.firstChild.style.width=percent(num(r),r.checkpoints.length)+"%";
+  const tail=make("span","route-progress",num(r)===r.checkpoints.length?"完成 ✓":num(r)+"/"+r.checkpoints.length);
+  b.append(h,info,bar,tail);out.append(b)
+ }
+ if(!list.length)out.append(make("p","empty","該当する区間はありません。"));
+}
+function summary(){
+ const t=total();$("completed").textContent=t.complete+" / "+routes.length;$("built").textContent=t.done.toLocaleString()+" / "+t.all.toLocaleString();$("overall").textContent=percent(t.done,t.all)+"%";$("overallBar").value=percent(t.done,t.all);
+ $("summaryHint").textContent="全体の完成率は、このゲームに収録した建設地点を基準とします。";
+}
+function project(c,z=zoom){const scale=256*Math.pow(2,z);const lat=Math.max(-85,Math.min(85,c[0]))*Math.PI/180;return [(c[1]+180)/360*scale,(1-Math.log(Math.tan(lat)+1/Math.cos(lat))/Math.PI)/2*scale]}
+function unproject(x,y,z=zoom){const scale=256*Math.pow(2,z);return [Math.atan(Math.sinh(Math.PI*(1-2*y/scale)))*180/Math.PI,x/scale*360-180]}
+function localPoint(c){const a=project(c),b=project(center);return [a[0]-b[0]+W/2,a[1]-b[1]+H/2]}
+function poly(path){return path.map(p=>localPoint(p).map(n=>Math.round(n*10)/10).join(",")).join(" ")}
+function tileMap(){
+ const [cx,cy]=project(center);const x0=Math.floor((cx-W/2)/256),x1=Math.floor((cx+W/2)/256),y0=Math.floor((cy-H/2)/256),y1=Math.floor((cy+H/2)/256);
+ const needed=new Set(),max=2**zoom;
+ for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+  if(x<0||x>=max||y<0||y>=max)continue;
+  const key=zoom+"/"+x+"/"+y;needed.add(key);let img=tiles.querySelector('[data-tile="'+key+'"]');
+  if(!img){img=el("image",{"data-tile":key,width:256,height:256,href:"https://cyberjapandata.gsi.go.jp/xyz/pale/"+key+".png",preserveAspectRatio:"none"});tiles.append(img)}
+  img.setAttribute("x",x*256-cx+W/2);img.setAttribute("y",y*256-cy+H/2)
+ }
+ [...tiles.children].forEach(n=>{if(!needed.has(n.dataset.tile))n.remove()})
+}
+function pathLine(p,attrs){if(p.length<2)return;network.append(el("polyline",{points:poly(p),fill:"none","stroke-linecap":"round","stroke-linejoin":"round",...attrs}))}
+function drawMap(){
+ tileMap();network.replaceChildren();markers.replaceChildren();trainLayer.replaceChildren();
+ for(const r of routes){
+  const n=num(r);if(n<2||r===route)continue;
+  pathLine(r.path.slice(0,r.checkpoints[n-1].at+1),{stroke:colors[r.kind]||"#777","stroke-width":r.kind==="current"?3.4:2.5,opacity:.75,"stroke-dasharray":r.kind==="current"?"none":"5 3"});
+ }
+ if(!route)return;
+ const n=num(route),cp=route.checkpoints;
+ if(n>1){pathLine(route.path.slice(0,cp[n-1].at+1),{stroke:"#fff","stroke-width":9,opacity:.95});pathLine(route.path.slice(0,cp[n-1].at+1),{stroke:colors[route.kind],"stroke-width":5.5})}
+ if(showHint&&n<cp.length){const start=n>0?cp[n-1].at:0;pathLine(route.path.slice(start,cp[n].at+1),{stroke:"#a16207","stroke-width":3.5,"stroke-dasharray":"8 6",opacity:.85})}
+ const labels=new Set();for(let i=0;i<cp.length;i++){
+  const p=cp[i], [x,y]=localPoint(p.coord);if(x<-50||x>W+50||y<-50||y>H+50)continue;
+  const complete=i<n,target=i===n,g=el("g",{transform:"translate("+x+" "+y+")",class:"station",role:"button",tabindex:complete||n>=cp.length?"-1":"0","aria-label":p.name+" 建設地点 "+(i+1), "data-station":i});
+  const show=complete||target&&showHint||i===0||i===cp.length-1||zoom>=9||cp.length<=15;
+  g.append(el("circle",{r:15,fill:"transparent"}),el("circle",{r:complete?6:7,fill:complete?colors[route.kind]:target&&showHint?"#fbbf24":"#fff",stroke:complete?"#fff":"#34455f","stroke-width":complete?2:2.2}));
+  if(target&&showHint)g.append(el("circle",{r:13,fill:"none",stroke:"#f59e0b","stroke-width":3}));
+  const cell=Math.round(x/86)+":"+Math.round(y/24);
+  if(show&&(!labels.has(cell)||target&&showHint)){labels.add(cell);g.append(el("text",{x:10,y:-10,"font-size":zoom>=9?15:13,"font-weight":800,fill:"#203047",stroke:"#fff","stroke-width":3.2,"paint-order":"stroke", "pointer-events":"none"},p.name))}
+  g.addEventListener("click",()=>{if(!ignoreClick)choose(i)});
+  g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();choose(i)}});
+  markers.append(g)
+ }
+}
+function clampCenter(c){return [Math.max(40.2,Math.min(46.1,c[0])),Math.max(138.5,Math.min(146.7,c[1]))]}
+function fitRoute(r){
+ const lats=r.path.map(p=>p[0]),lons=r.path.map(p=>p[1]);const lo=[Math.min(...lats),Math.min(...lons)],hi=[Math.max(...lats),Math.max(...lons)];
+ center=[(lo[0]+hi[0])/2,(lo[1]+hi[1])/2];zoom=7;
+ for(let z=12;z>=5;z--){const a=project(lo,z),b=project(hi,z);if(Math.abs(a[0]-b[0])<W*.74&&Math.abs(a[1]-b[1])<H*.72){zoom=z;break}}
+ drawMap();updateZoom()
+}
+function updateZoom(){$("zoomText").textContent="地図レベル "+zoom}
+function zoomBy(d){zoom=Math.max(6,Math.min(15,zoom+d));drawMap();updateZoom()}
+function pan(dx,dy){const [x,y]=project(center);center=clampCenter(unproject(x+dx,y+dy));drawMap()}
+function pointFocus(){if(!route)return;const p=route.checkpoints[Math.min(num(route),route.checkpoints.length-1)];center=p.coord.slice();zoom=Math.max(zoom,10);drawMap();updateZoom()}
+function screenDelta(ev){const rect=svg.getBoundingClientRect(),scale=Math.min(rect.width/W,rect.height/H);return [ev.clientX/scale,ev.clientY/scale]}
+svg.addEventListener("pointerdown",e=>{if(e.button!==0||e.target.closest?.(".station"))return;const p=screenDelta(e);drag={id:e.pointerId,x:p[0],y:p[1],center:project(center),moved:false};svg.setPointerCapture(e.pointerId)});
+svg.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;const [x,y]=screenDelta(e);if(Math.abs(x-drag.x)+Math.abs(y-drag.y)<5&&!drag.moved)return;drag.moved=true;center=clampCenter(unproject(drag.center[0]-(x-drag.x),drag.center[1]-(y-drag.y)));drawMap()});
+function endDrag(){if(!drag)return;ignoreClick=drag.moved;drag=null;setTimeout(()=>ignoreClick=false,150)}
+svg.addEventListener("pointerup",endDrag);svg.addEventListener("pointercancel",endDrag);
+svg.addEventListener("wheel",e=>{e.preventDefault();zoomBy(e.deltaY<0?1:-1)},{passive:false});
+function nextOptions(r,n){
+ const cp=r.checkpoints,rest=cp.map((p,i)=>i).filter(i=>i>=n&&i!==n);
+ rest.sort((a,b)=>Math.abs(a-n)-Math.abs(b-n));
+ const selected=[n,...rest.slice(0,3)];
+ // Fill distractors with completed points when few remain, except the immediately previous point.
+ for(let i=n-2;i>=0&&selected.length<4;i--)selected.push(i);
+ for(let i=selected.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[selected[i],selected[j]]=[selected[j],selected[i]]}
+ return selected;
+}
+function renderDetail(){
+ if(!route)return;
+ const n=num(route),cp=route.checkpoints,complete=n===cp.length;
+ $("routeName").textContent=route.name;$("routeType").textContent=status(route);$("routeType").style.color=colors[route.kind];
+ $("routeCount").textContent=n+" / "+cp.length+" 地点";$("routeBar").max=cp.length;$("routeBar").value=n;
+ $("routeNote").textContent=route.note;$("routeSource").href=route.source;
+ $("date").textContent=(route.opened?"開通・記念日："+route.opened+"　":"開業日：未収録　")+(route.closed?"廃止日："+route.closed:"廃止日："+(route.kind==="current"?"該当なし（収録基準）":"未確認・対象外"));
+ $("lastStation").textContent=n?cp[n-1].name:"まだ建設していない";
+ $("target").textContent=complete?"全区間完成！":level==="easy"||showHint?"次に選ぶ地点："+cp[n].name:n===0?"路線の起点を選ぼう":"次の地点はどこ？";
+ const out=$("choices");out.replaceChildren();
+ if(!complete)for(const i of nextOptions(route,n)){
+  const p=cp[i],b=btn(p.name,()=>choose(i),"choice"+(showHint&&i===n?" hinted":""));
+  b.setAttribute("aria-label",p.name+" を選ぶ");out.append(b)
+ }
+ else out.append(make("div","complete","🚆 おめでとう！ この区間を建設しました。"));
+ $("hintBtn").disabled=complete;$("focusPoint").disabled=complete;$("undoBtn").disabled=n===0;$("trainBtn").disabled=n<2;
+ const stations=$("stations");stations.replaceChildren();
+ // The full ordered answer list is deliberately hidden in challenge mode until completion.
+ if(level==="easy"||complete){for(const [i,p] of cp.entries()){const li=make("li",i<n?"built":"",p.name);stations.append(li)}}else stations.append(make("li","","チャレンジ中は順番を非表示にしています。"));
+}
+function select(r){
+ stopTrain();route=r;showHint=false;renderDetail();drawCatalog();fitRoute(r);announce("駅・建設地点を正しい順番につなげよう。");$("routeName").focus({preventScroll:true});
+}
+function choose(i){
+ if(!route)return;const n=num(route),cp=route.checkpoints;if(n===cp.length)return;
+ if(i!==n){store.attempts++;save();announce("おしい！ 次の地点をもう一度考えてみよう。","retry");return}
+ store.progress[route.id]=n+1;showHint=false;save();summary();drawCatalog();renderDetail();drawMap();
+ if(n+1===cp.length){announce("路線完成！ 列車を走らせてみよう。","ok");if(n>0)runTrain()}
+ else{announce("建設成功！ "+cp[i].name+" に到着。","ok");const p=localPoint(cp[n+1].coord);if(p[0]<40||p[0]>W-40||p[1]<40||p[1]>H-40){center=cp[n+1].coord.slice();drawMap()}}
+}
+function stopTrain(){trainToken++;if(trainFrame)cancelAnimationFrame(trainFrame);trainFrame=0;trainLayer.replaceChildren();$("trainBtn").textContent="🚆 列車を走らせる"}
+function runTrain(){
+ if(!route||num(route)<2)return;stopTrain();const r=route,path=r.path.slice(0,r.checkpoints[num(r)-1].at+1);if(path.length<2)return;
+ const distances=[0];for(let i=1;i<path.length;i++){const a=project(path[i],7),b=project(path[i-1],7);distances.push(distances.at(-1)+Math.hypot(a[0]-b[0],a[1]-b[1]))}
+ const length=distances.at(-1);if(!length)return;
+ if(reduced){announce("建設済み区間を運行できるよ。端末の動き軽減設定によりアニメーションを省略しました。","ok");return}
+ const token=trainToken,start=performance.now(),duration=Math.max(6500,Math.min(26000,length*75));$("trainBtn").textContent="■ 運行を止める";
+ function tick(now){if(token!==trainToken||r!==route)return;const progress=Math.min(1,(now-start)/duration),d=progress*length;let j=1;while(j<distances.length-1&&distances[j]<d)j++;const t=(d-distances[j-1])/(distances[j]-distances[j-1]||1),a=path[j-1],b=path[j],pos=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],xy=localPoint(pos);
+  trainLayer.replaceChildren(el("circle",{cx:xy[0],cy:xy[1],r:16,fill:"#fff",stroke:"#0f172a","stroke-width":2.5}),el("text",{x:xy[0],y:xy[1]+7,"font-size":23,"text-anchor":"middle"},"🚆"));
+  if(progress<1)trainFrame=requestAnimationFrame(tick);else{trainFrame=0;$("trainBtn").textContent="🚆 列車を走らせる";announce("列車が建設済み区間を走り切ったよ！","ok")}
+ }
+ trainFrame=requestAnimationFrame(tick)
+}
+$("trainBtn").onclick=()=>trainFrame?stopTrain():runTrain();
+$("hintBtn").onclick=()=>{if(!route||num(route)>=route.checkpoints.length)return;if(!showHint){store.hints++;save()}showHint=true;renderDetail();drawMap();announce("次の地点を金色の丸で表示したよ。","ok")};
+$("undoBtn").onclick=()=>{if(!route||!num(route))return;stopTrain();store.progress[route.id]=num(route)-1;showHint=false;save();summary();renderDetail();drawCatalog();drawMap();announce("ひとつ前の建設に戻しました。")};
+$("fit").onclick=()=>route&&fitRoute(route);$("overviewMap").onclick=()=>{center=[43.4,142.5];zoom=7;drawMap();updateZoom()};
+$("zoomPlus").onclick=()=>zoomBy(1);$("zoomMinus").onclick=()=>zoomBy(-1);$("focusPoint").onclick=pointFocus;
+$("panN").onclick=()=>pan(0,-H/4);$("panS").onclick=()=>pan(0,H/4);$("panW").onclick=()=>pan(-W/4,0);$("panE").onclick=()=>pan(W/4,0);
+$("filter").onchange=()=>{filter=$("filter").value;$("yearWrap").hidden=filter!=="dated";drawCatalog()};
+$("year").oninput=()=>{year=Number($("year").value);$("yearValue").textContent=year+"年まで";drawCatalog()};
+$("search").oninput=()=>{search=$("search").value;drawCatalog()};$("clearSearch").onclick=()=>{$("search").value="";search="";drawCatalog()};
+$("level").onchange=()=>{level=$("level").value;showHint=false;renderDetail();drawMap();announce(level==="easy"?"次の駅名を見ながら建設しよう。":"次の駅名を自分で考えてみよう。")};
+$("slot").onchange=()=>{stopTrain();slot=Number($("slot").value);load();record=null;$("reportBtn").disabled=true;showHint=false;summary();drawCatalog();renderDetail();drawMap();$("saveState").textContent="セーブ "+slot+" を読み込みました";announce("セーブデータを切り替えました。")};
+$("resetSlot").onclick=()=>{if(!confirm("セーブ "+slot+" の建設記録を削除しますか？ この操作は戻せません。"))return;stopTrain();store={progress:{},attempts:0,hints:0};record=null;$("reportBtn").disabled=true;showHint=false;save();summary();drawCatalog();renderDetail();drawMap();announce("セーブを初期化しました。")};
+$("saveRecord").onclick=()=>{const t=total();if(!window.NIJI_RESULT){announce("記録機能を読み込めませんでした。","retry");return}if(record){announce("この活動の記録は保存済みです。","ok");return}
+ const detail="収録 "+routes.length+" 区間のうち完成 "+t.complete+" 区間、建設地点 "+t.done+"/"+t.all+"、選び直し "+store.attempts+" 回、ヒント "+store.hints+" 回。セーブ "+slot+"。累積進捗の参考記録。";
+ try{record=NIJI_RESULT.save({title:"北海道鉄道開拓史",category:"社会",score:t.complete+"/"+routes.length,detail,success:undefined,type:"game",source:"hokkaido_rail.html",extra:{dataVersion:data.version,slot,completed:t.complete,total:routes.length,checkpoints:t.done,checkpointTotal:t.all,hints:store.hints,retryCount:store.attempts,sessionSeconds:Math.round((Date.now()-started)/1000)}});$("reportBtn").disabled=!record;announce("活動記録を保存しました。A4評価を開けます。","ok")}catch{announce("活動記録の保存に失敗しました。","retry")}};
+$("reportBtn").onclick=()=>{if(record&&window.NIJI_RESULT)location.href=NIJI_RESULT.reportUrl(record)};
+try{const k="nijifla_recent_v24",old=JSON.parse(localStorage.getItem(k)||"[]");localStorage.setItem(k,JSON.stringify(["hokkaidoRailHistory",...(Array.isArray(old)?old:[]).filter(x=>x!=="hokkaidoRailHistory")].slice(0,8)))}catch{}
+$("coverage").textContent=data.coverage;
+const counts={};for(const r of routes)counts[r.kind]=(counts[r.kind]||0)+1;
+$("coverageCounts").textContent=Object.entries(counts).map(([k,n])=>kinds[k]+" "+n+"区間").join(" ／ ");
+load();summary();select(routes[0]);
+})();
+</script>
+<script src="assets/accessibility.js"></script>
+</body>
+</html>
