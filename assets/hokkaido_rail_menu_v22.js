@@ -1,0 +1,21 @@
+(function(){ })();
+function menuEngine(){
+ const version="20261209-22.7",pref="nijifla_hokkaido_menu_slot",valid=v=>["1","2","3"].includes(String(v)),modes=[["","nijifla_hokkaido_rail_v1_","history"],["_company","nijifla_hokkaido_company_v5_","company"],["_free","nijifla_hokkaido_free_v6_","free"],["_region","nijifla_hokkaido_region_v7_","region"],["_cab","nijifla_hokkaido_driver_career_v18_",null]];
+ function readSlot(storage,requested){if(valid(requested))return String(requested);try{const v=storage.getItem(pref);if(valid(v))return String(v)}catch{}return "1"}
+ function state(storage,suffix,slot){const row=modes.find(x=>x[0]===suffix);if(!row||!valid(slot))return "不明";try{const raw=storage.getItem(row[1]+slot),mission=row[2]?storage.getItem("nijifla_arcade_v11_"+row[2]+"_"+slot):null;if(raw===null&&mission===null)return "新しく遊ぶ";for(const item of [raw,mission])if(item!==null){const parsed=JSON.parse(item);if(!parsed||typeof parsed!=="object"||Array.isArray(parsed))return "形式未確認"}return raw===null?"ミッション記録あり":"保存記録あり"}catch{return "保存状況未確認"}}
+ function href(file,slot){if(!valid(slot))slot="1";return file+".html?v="+version+"&slot="+slot}
+ return {version,pref,valid,modes,readSlot,state,href};
+}
+(function install(){
+ const e=menuEngine(),d=document,root=d.querySelector(".hr-menu-panel");if(!root||root.querySelector(".hr-slot-panel"))return;
+ const storage={getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)},q=new URLSearchParams(location.search);let slot=e.readSlot(storage,q.get("slot"));
+ const el=(tag,cls,t)=>{const n=d.createElement(tag);if(cls)n.className=cls;if(t)n.textContent=t;return n};
+ const bar=el("section","hr-slot-panel");bar.setAttribute("aria-label","使用するセーブ番号");const label=el("strong","","セーブを選択"),buttons=el("div","hr-slot-buttons");bar.append(label,buttons);
+ const choices=[];for(const n of ["1","2","3"]){const b=el("button","hr-slot-choice","セーブ "+n);b.type="button";b.onclick=()=>{slot=n;try{storage.setItem(e.pref,n)}catch{}sync()};choices.push([n,b]);buttons.append(b)}
+ const msg=el("small","hr-slot-note","各モードは別々に保存されます。");bar.append(msg);root.querySelector(".hr-menu-grid").before(bar);
+ const links=[];for(const [suffix] of e.modes){const file="hokkaido_rail"+suffix,a=[...root.querySelectorAll(".hr-menu-grid a")].find(x=>(x.getAttribute("href")||"").split("?")[0]===file+".html");if(!a)continue;const status=el("span","hr-mode-save-state");a.append(status);links.push({a,file,suffix,status})}
+ const save=root.querySelector(".hr-menu-save");
+ function sync(){for(const [n,b] of choices)b.setAttribute("aria-pressed",String(n===slot));for(const {a,file,suffix,status} of links){a.href=e.href(file,slot);const t=e.state(storage,suffix,slot);status.textContent=t;status.dataset.saved=String(t.includes("記録あり"))}if(save)save.href=e.href("hokkaido_rail_saves",slot)}
+ const dialog=root.closest("dialog");if(dialog&&"MutationObserver" in window)new MutationObserver(()=>{if(dialog.open)sync()}).observe(dialog,{attributes:true,attributeFilter:["open"]});window.addEventListener("storage",sync);window.addEventListener("pageshow",sync);sync();
+ const style=el("style");style.textContent=`.hr-slot-panel{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 9px;margin:0 0 10px;padding:9px;background:#102437;border:1px solid #3b566c;border-radius:8px}.hr-slot-panel strong{font-size:12px;color:#dcecf5}.hr-slot-buttons{display:flex;gap:5px}.hr-slot-buttons .hr-slot-choice{flex:1;min-width:0;min-height:36px;border:1px solid #536f84;border-radius:6px;color:#e6f0f8;background:#263e52;font:700 12px system-ui,sans-serif;padding:5px;cursor:pointer}.hr-slot-buttons .hr-slot-choice[aria-pressed=true]{background:#175749;border-color:#69d0b0;color:#e4fff3}.hr-slot-choice:focus-visible{outline:3px solid #b2ebd7;outline-offset:2px}.hr-slot-note{grid-column:1/-1;color:#a7bfce;font-size:11px}.hr-mode-save-state{font-size:10px;border-radius:4px;padding:2px 5px;color:#b7cbd8;background:#13283b;font-weight:700;line-height:1.3}.hr-mode-save-state[data-saved=true]{background:#1b5147;color:#b9f0d9}@media(max-width:420px){.hr-slot-panel{grid-template-columns:1fr;padding:7px}.hr-slot-note{grid-column:auto}.hr-mode-save-state{font-size:9px}.hr-menu-grid .hr-menu-item{min-height:114px}}`;d.head.append(style)
+})();
