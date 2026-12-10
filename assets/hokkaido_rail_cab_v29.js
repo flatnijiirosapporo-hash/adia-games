@@ -78,7 +78,7 @@ window.HOKKAIDO_CAB=(function cabEngine(){
   d.platformConfirmed=true;s.log=p.depot?"入庫番線確認完了。入庫記録を確定できます。":"指定番線の確認完了。乗降操作へ進めます。";return true
  }
  function signalAspect(s){
-  if(s.phase==="station"&&s.stationOps&&!mayDepart(s))return {id:"red",label:"停止・発車待ち"};
+  if(s.phase==="station"&&s.stationOps&&(!mayDepart(s)||s.dwell?.door!=="ready"))return {id:"red",label:"停止・発車待ち"};
   if(s.phase==="station"||s.phase==="ready"||s.phase==="complete"||s.phase==="retry")return {id:"green",label:"停車中"};
   const stop=s.signal&&!s.signal.released;
   if(stop)return remaining(s)<=Math.max(180,s.v*s.v/.9+45)||s.phase==="incident"?{id:"red",label:"停止"}:{id:"yellow",label:"注意・停止信号接近"};
