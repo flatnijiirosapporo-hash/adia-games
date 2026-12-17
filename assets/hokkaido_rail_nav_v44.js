@@ -1,5 +1,5 @@
 (function(root){'use strict';
-const VERSION='20261210-44.0',PREF='nijifla_hokkaido_menu_slot';
+const VERSION='20261217-53.0',PREF='nijifla_hokkaido_menu_slot';
 const MODES=[
  {id:'hub',file:'hokkaido_rail_hub.html',label:'統合TOP',desc:'広域マップ・セーブ状況'},
  {id:'history',file:'hokkaido_rail.html',label:'路線再現',desc:'北海道の鉄道史・路線建設',key:'nijifla_hokkaido_rail_v1_'},

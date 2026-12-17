@@ -1,0 +1,153 @@
+main h1{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:clamp(17px,3vw,28px)}
+#quick53,#start{font-size:16px;background:#16705e;color:white;padding:9px 18px}
+#setup>.row,#tripOptions53 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(228px,100%),1fr));gap:12px}
+#setup select,#setup label{min-width:0;width:100%}
+#tripOptions53 .row{margin-top:12px}
+#resume53{position:sticky;top:0;display:block;width:100%;z-index:100;background:#0a765c}
+body.driving53{overflow:hidden;overscroll-behavior:none}
+body.driving53 > :not(#drive){display:none!important}
+#drive{position:fixed;inset:0;z-index:999;outline:none;display:grid;height:100vh;height:100dvh;
+ grid-template-rows:auto minmax(0,1fr) 5px auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+ color:#f3f9ff;background:#091722;font-variant-numeric:tabular-nums;line-height:1.25;isolation:isolate}
+#drive *{min-width:0}
+#drive button{min-height:44px;font-size:15px;padding:5px 12px;line-height:1.25;touch-action:manipulation}
+#drive button:disabled{opacity:.62}
+.journey,#tools53,#journey53{display:flex;align-items:center;gap:8px}
+.journey{padding:8px 1.6vw;gap:2vw;background:#102534}
+.route53{flex:1}
+#journey53{font-size:clamp(15px,2vw,23px);font-weight:750}
+#line53,#journey53 span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#journey53 #from{max-width:42%;color:#acc2d2}
+#journey53 #to:before{content:"→";padding-right:8px;color:#54dab8}
+#line53{font-size:12px;letter-spacing:.04em;color:#abcbdb}
+#signal{white-space:nowrap;font-size:clamp(14px,1.8vw,21px);font-weight:bold}
+#drive #scene{border:0;border-radius:0;width:100%;height:100%}
+#drive #scene>svg{height:100%;max-height:none}
+#view53{position:relative;overflow:hidden;background:#173548}
+#drive #cabStationWorksV51,#drive #cabPlanLiveV42{position:absolute;z-index:2;right:1%;top:45px;max-width:38%}
+#drive #cabPlanLiveV42{top:auto;bottom:12%}
+#guidance53,#prompt53{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:12px;max-width:94%;width:max-content;text-align:center}
+#guidance53 p,#prompt53{background:rgba(6,23,34,.91);color:white;border:1px solid #7a939e;border-radius:10px;margin:0;padding:7px 16px;font-size:clamp(12px,1.5vw,17px);font-weight:650}
+#drive #warn{background:#ffc464;color:#35210c}
+#drive #prompt53{display:flex;align-items:center;gap:16px;padding:8px 10px 8px 18px}
+#drive #primary{background:#56ebbf;color:#07382e;font-size:19px;min-width:104px}
+#strip53 progress{display:block;width:100%;height:5px;margin:0;accent-color:#54e8bd}
+.controls53{display:grid;grid-template-columns:minmax(370px,4fr) minmax(440px,5fr);align-items:center;padding:10px 1.5vw;gap:2vw;background:linear-gradient(#243948,#132432)}
+.meters53{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.65fr 1fr;background:#061520;border-radius:10px;padding:14px 0;align-items:center;box-shadow:inset 0 1px 6px #0009}
+.meters53>div{display:grid;text-align:center;gap:3px;align-content:center;font-size:clamp(20px,2.4vw,36px);line-height:1.1;white-space:nowrap;border-left:1px solid #29404d}
+.meters53>div:first-child{border:0}
+.meters53 span{font-size:clamp(11px,1vw,14px);color:#aec6d6;font-weight:600}
+#pace53 #speed{font-size:clamp(32px,4vw,64px);line-height:1;color:#70ffda}
+#cap53,#dist53[data-stop=true]{color:#ffce85}
+#drive #pace53[data-over=true] #speed{color:#ff887d}
+#safe53{color:#8bdbff}
+#gear53 #notch{color:#fff}
+#master53{display:grid;gap:5px}
+.range53,#lever53{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.range53{padding:0 1%;font-size:13px;font-weight:bold;color:#d6e6f2}
+.range53 span:first-child{color:#ffc1a3}
+.range53 span:last-child{color:#8df1d5}
+#drive .notches{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:0}
+#drive .notches button{font-size:clamp(15px,1.6vw,22px);padding:0;background:#175d55;border-color:#43857a}
+#drive .notches button[data-notch^="-"]{background:#743f38;border-color:#985c53}
+#drive .notches button[data-notch="0"]{background:#425564;border-color:#718896}
+#drive .notches button[aria-pressed=true]{color:#05283a;background:#8bf7d3;border:2px solid #fff;box-shadow:0 0 9px #47ffce66}
+#drive .notches button[data-notch^="-"][aria-pressed=true]{background:#ffb484}
+#drive .notches button[data-notch="0"][aria-pressed=true]{background:#ecf6ff}
+#drive #cabLever{flex:1;min-width:0;height:38px;margin:0;accent-color:#6ae3c5;touch-action:none}
+#drive #cabBrake{background:#853e33}
+#drive #cabDualControls{grid-template-columns:repeat(4,1fr);margin:0}
+#drive #cabDualControls button{font-size:13px;padding:2px}
+#drive #incident,#arrival53{position:absolute;z-index:4;inset:0;margin:auto;background:#102534f7;overflow:auto;max-width:930px;height:fit-content;max-height:100%;padding:14px;color:white;border-radius:10px}
+#drive #arrival53{display:grid;grid-template-columns:1fr 1.25fr;align-items:center;gap:8px;bottom:0;top:auto}
+#drive #cabOps,#drive #stationService{padding:8px;margin:0;background:none;border:none;font-size:14px}
+#drive #cabOps>small,#drive #cabOps>svg,#drive #incident>p:not(#cabScenario){display:none}
+#drive #stationService{grid-column:-2/-1}
+#drive #cabOps[hidden]+#stationService{grid-column:1/-1}
+#drive #cabStationDoorsV40 svg,#drive #doorDisplay svg{max-height:96px}
+#drive #cabQuiz{grid-template-columns:repeat(2,1fr)!important;gap:6px}
+#drive #cabQuiz button{min-height:56px!important}
+#drive[data-phase=station] #prompt53{position:static;transform:none;padding:0;width:100%;max-width:none}
+#drive[data-phase=station] #primary{width:100%}
+#drive[data-phase=station] #tip53:empty{display:none}
+#drive[data-phase=station]:has(#primary:not([hidden])) #stationService .actions{display:none}
+#drive:is([data-phase=incident],[data-phase=station]) #master53{display:none}
+#drive:is([data-phase=incident],[data-phase=station]) .controls53{grid-template-columns:1fr}
+#drive:is([data-phase=incident],[data-phase=station]) .meters53{padding:5px}
+@media(max-width:880px){
+ .controls53{grid-template-columns:1fr;gap:6px;padding:7px}
+ .meters53{padding:7px}
+ #drive .journey{gap:8px}
+ #drive #tools53{gap:4px}
+ #drive #tools53 button{padding:5px 7px;font-size:13px}
+ #drive #cabStationWorksV51,#drive #cabPlanLiveV42{font-size:10px!important}
+}
+@media(max-width:620px){
+ .journey{flex-wrap:wrap;padding:6px 8px}
+ .route53{flex:1 1 54%}
+ #tools53{width:100%}
+ #tools53 button{flex:1}
+ #drive #scene>svg{width:156%;margin-left:-28%}
+ #drive .notches{gap:3px}
+ #drive .notches button{font-size:14px;border-radius:6px}
+ #drive #arrival53{grid-template-columns:1fr;gap:0;padding:6px}
+ #drive #prompt53{padding:5px 6px;gap:6px}
+ #drive #primary{font-size:16px;min-width:78px}
+ #drive #incident{padding:9px;font-size:14px}
+ #drive #cabQuiz button{padding:6px;font-size:13px}
+ #drive .meters53>div{font-size:18px}
+ #drive #cabInfrastructure{max-width:50%}
+ #drive #cabDualControls button{font-size:12px}
+ #drive #cabSceneLabel,#drive #cabInfrastructure{max-height:40px;overflow:hidden}
+ #drive #cabStationDoorsV40 svg,#drive #doorDisplay svg{max-height:72px}
+}
+@media(max-height:640px){
+ #drive #cabStationDoorsV40,#drive #doorDisplay,#drive #serviceTitle,#drive #serviceClock,#drive #cabOpsTitle{display:none}
+ #drive #arrival53,#drive #stationService,#drive #cabOps{padding:4px;font-size:12px}
+ #drive #stationService p,#drive #cabOps p,#drive #cabPlatforms,#drive .actions{margin:2px 0}
+ #drive #incident{padding:6px;font-size:13px}
+ #drive #cabQuiz button{min-height:40px!important;padding:4px;font-size:13px}
+ #drive #cabIncidentTitle{font-size:14px;margin:0}
+ #drive #cabStationWorksV51,#drive #cabPlanLiveV42{display:none}
+ #drive .journey{padding:3px 6px;gap:4px}
+ #drive button{min-height:36px;font-size:13px}
+ #drive #prompt53{padding:3px 6px;bottom:6px}
+ #drive #primary{font-size:15px}
+ #drive #guidance53{bottom:3px}
+ #drive #guidance53 p{padding:3px 7px;font-size:11px}
+ .controls53{gap:4px;padding:4px}
+ .meters53{padding:3px}
+ #master53{gap:2px}
+ #drive #cabLever{height:30px}
+ #drive #cabSceneLabel,#drive #cabInfrastructure{top:2px;font-size:9px;padding:2px}
+}
+@media(max-height:520px) and (min-width:520px){
+ #drive .journey{flex-wrap:nowrap}
+ #line53{display:none}
+ #tools53{width:auto}
+ #tools53 button{flex:none}
+ #drive .controls53{grid-template-columns:36% 1fr;gap:6px}
+ #drive .meters53{grid-template-columns:repeat(3,1fr);row-gap:3px}
+ #drive #dist53{grid-column:span 2}
+ #drive .meters53>div{font-size:17px;gap:0}
+ #drive #speed{font-size:21px}
+ #drive .meters53 span{font-size:10px}
+ #drive .range53,#drive #cabDualControls{display:none}
+ #drive #arrival53{grid-template-columns:1fr 1.2fr}
+ #drive #scene>svg{width:100%;margin:0}
+ #drive:is([data-phase=incident],[data-phase=station]) .meters53{display:none}
+}
+
+body.rail-unified-v22 #railNavV22 .rail-shell-modes,body.rail-unified-v22 #railNavV22 .rail-shell-jumps{display:none}
+#drive #cabLever{cursor:pointer}
+#drive #status:empty{display:none}
+#drive #cabQuiz button{overflow-wrap:anywhere}
+#drive #arrival53{border-radius:10px 10px 0 0}
+#drive #cabOps[hidden]+#stationService{text-align:center}
+#drive #cabStationDoorsV40{max-height:110px;overflow:hidden}
+#drive #cabStationDoorsV40 svg{display:block;margin:auto}
+@media(max-height:400px){
+ #drive #cabIncidentTitle,#drive #cabScenario{font-size:12px}
+ #drive #cabQuiz button{font-size:12px;min-height:35px!important}
+ #drive #arrival53 #servicePeople{display:none}
+}

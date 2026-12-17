@@ -51,7 +51,7 @@
 <script src="assets/hokkaido_rail_fleet_v4.js?v=20261209-10"></script>
 <script src="assets/hokkaido_rail_story_v19.js?v=20261209-19"></script>
 <script src="assets/hokkaido_rail_arcade_v17.js?v=20261209-17"></script>
-<script src="assets/hokkaido_rail_motion_v20.js?v=20261209-20"></script><script src="assets/hokkaido_rail_motion_v21.js?v=20261209-21"></script>
+<script src="assets/hokkaido_rail_motion_v20.js?v=20261217-53.0"></script><script src="assets/hokkaido_rail_motion_v21.js?v=20261209-21"></script>
 <script>
 (function app(){
 "use strict";
@@ -265,7 +265,7 @@ function startOperation(){if(!opPlan||!storyEngine.canBuild(store.story,route.id
  if(motion.mode()==="off"){opElapsed=operation.totalMinutes;drawOperation();storyRunComplete();stopOperation();$("trainBtn").textContent="🚆 列車を走らせる";return}
  function tick(now){if(token!==trainToken||!operation)return;const delta=opLast?Math.min(100,now-opLast):0;opLast=now;if(motion.mode()==="off")opElapsed=operation.totalMinutes;else if(!opPaused&&!document.hidden)opElapsed=Math.min(operation.totalMinutes,opElapsed+delta/1000*operation.totalMinutes/Math.max(12,Math.min(70,operation.totalMinutes/2))*Number($("opSpeed").value));if(motion.mode()!=="lite"||now-lastPaint>=33||opElapsed>=operation.totalMinutes){drawOperation(now);lastPaint=now}if(opElapsed>=operation.totalMinutes){trainFrame=0;storyRunComplete();stopOperation();$("trainBtn").textContent="🚆 列車を走らせる";announce("列車が終点に到着しました。","ok");return}trainFrame=requestAnimationFrame(tick)}
  trainFrame=requestAnimationFrame(tick)}
-function initOperations(){$("manualCab").onclick=()=>{const p=new URLSearchParams({route:route.id,vehicle:$("opVehicle").value,slot:String(slot),built:num(route)>=2?"1":"0"});location.href="hokkaido_rail_cab.html?"+p.toString()};if(!fleetEngine){$("opSummary").textContent="車両データが読み込めませんでした。";$("opRun").disabled=true;return}
+function initOperations(){$("manualCab").onclick=()=>{const p=new URLSearchParams({v:"20261217-53.0",route:route.id,vehicle:$("opVehicle").value,slot:String(slot),built:num(route)>=2?"1":"0"});location.href="hokkaido_rail_cab.html?"+p.toString()};if(!fleetEngine){$("opSummary").textContent="車両データが読み込めませんでした。";$("opRun").disabled=true;return}
  for(const v of fleetEngine.fleet){const d=make("div");d.style.cssText="padding:9px;border-bottom:1px solid #d8e3ec;border-left:5px solid "+v.color;d.append(make("strong","",v.name+" ｜ "+v.kind),fleetEngine.preview(v),make("p","small",v.period+"。"+v.desc));for(const [i,url] of v.sources.entries()){const l=make("a","","資料"+(i+1)+" ");l.href=url;l.target="_blank";l.rel="noopener";d.append(l)}$("fleetCatalog").append(d)}
  $("opSearch").oninput=()=>{stopTrain();updateOperations()};
  for(const id of ["opMode","opYear","opVehicle","opDirection","opService","opDeparture"]){$(id).onchange=()=>{stopTrain();if(id==="opMode"||id==="opYear")updateOperations();else renderOperationPlan()}}
@@ -315,5 +315,5 @@ arcade=window.HOKKAIDO_ARCADE?.mount("history",{slot:()=>slot,values:()=>{const 
 })();
 </script>
 <script src="assets/hokkaido_rail_studio_v12.js?v=20261209-12"></script><script src="assets/accessibility.js"></script>
-<script src="assets/hokkaido_rail_nav_v44.js?v=20261210-44.0"></script></body>
+<script src="assets/hokkaido_rail_nav_v44.js?v=20261217-53.0"></script></body>
 </html>
