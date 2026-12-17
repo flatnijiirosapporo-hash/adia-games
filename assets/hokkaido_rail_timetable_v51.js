@@ -42,7 +42,7 @@ function svg(tag,a={},t){const e=document.createElementNS(ns,tag);for(const [k,v
 function option(v,t){const e=el('option',t);e.value=String(v);return e;}
 function label(t,e){const l=el('label',t);l.style.cssText='display:grid;gap:4px;min-width:0;font-size:13px';l.append(e);return l;}
 function button(t,fn){const b=el('button',t);b.type='button';b.onclick=fn;return b;}
-function mount(host,input,{onSave=null,title='運行ダイヤ・複数列車｜第42版',cabLink=null}={}){
+function mount(host,input,{onSave=null,title='運行ダイヤ・複数列車',cabLink=null}={}){
  const clean=cleanInput(input);let settings=clean.settings,plan=build({...clean,settings}),time=360,timer=null,disposed=false;
  host.replaceChildren();const h=el('h2',title),desc=el('p','計画上の列車位置・待機時間を表示する模式運行。単線は同一区間を共用、複線は方向別に区間を確保します。施設や運行実績、資金は変更しません。');desc.style.fontSize='13px';host.append(h,desc);
  const toolbar=el('div');toolbar.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin:12px 0';const track=el('select'),unit=el('select'),service=el('select'),start=el('input');track.append(option('single','単線（共用区間）'),option('double','複線（方向別）'));track.append(option('mixed','単線・複線混在'));track.disabled=!!clean.tracks?.length;track.value=track.disabled?plan.track:settings.track;start.type='time';start.min='05:00';start.max='23:59';for(const u of clean.units)unit.append(option(u.id,'#'+u.id+' '+u.name));for(const [k,v] of Object.entries(labels))if(k!=='freight')service.append(option(k,v));const status=el('p');status.setAttribute('role','status');status.style.fontSize='13px';

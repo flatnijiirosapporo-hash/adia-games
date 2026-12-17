@@ -3,7 +3,7 @@ const structures={ground:'地上',bridge:'高架',tunnel:'地下'},tracks={singl
 function el(tag,text){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;}function svg(tag,attrs,text){const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(text!==undefined)n.textContent=text;return n;}
 function opt(v,t){const n=el('option',t);n.value=v;return n;}function label(t,n){const l=el('label',t);l.style.cssText='display:grid;gap:5px;min-width:0;font-size:13px';l.append(n);return l;}
 function mount(host,{engine,state,route,act,ui={}}){
- host.replaceChildren(el('h2','線路設備・駅間工事｜第50版'));
+ host.replaceChildren(el('h2','線路設備・駅間工事'));
  const a=engine.lineSections(state,route);if(!a.length){host.append(el('p','2地点以上を開通させると線路設備の工事ができます。'));return;}
  const note=el('p','完成した設備を運転士景観とダイヤ計画へ反映します。工事中は旧設備で運行するゲーム設定です。実際の線形・速度・信号制御・輸送容量は変更しません。');note.style.fontSize='13px';host.append(note);
  const row=el('div');row.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:end';const edge=el('select'),structure=el('select'),track=el('select'),start=el('button','着工'),cancel=el('button','工事取消（返金なし）');start.type=cancel.type='button';edge.id='lineEdgeV50';structure.id='lineStructureV50';track.id='lineTrackV50';start.id='lineStartV50';cancel.id='lineCancelV50';
